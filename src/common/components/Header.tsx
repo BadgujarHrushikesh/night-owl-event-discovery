@@ -103,14 +103,14 @@ export function Header({
                 value={searchValue}
                 onChange={(event) => onSearchChange?.(event.target.value)}
                 placeholder={searchPlaceholder}
-                className="min-h-11 w-full rounded-xl border border-border-strong bg-surface pl-10 pr-10 text-sm text-foreground placeholder:text-subtle transition-colors hover:border-accent focus:border-accent"
+                className="min-h-11 w-full rounded-xl border border-border-strong bg-surface pl-10 pr-10 text-sm text-foreground placeholder:text-subtle transition-colors hover:border-accent focus:border-accent [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
               />
               {searchValue ? (
                 <button
                   type="button"
                   onClick={() => onSearchChange?.("")}
                   aria-label="Clear search query"
-                  className="absolute right-1.5 flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:bg-surface-elevated hover:text-foreground"
+                  className="absolute right-1.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-muted hover:bg-surface-elevated hover:text-foreground"
                 >
                   <svg
                     aria-hidden="true"
