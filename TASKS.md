@@ -14,6 +14,7 @@ Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 - **API / Data Layer**: `src/modules/` (`config/index.ts`, `domain/{interfaces,mappers,validators}`, `data/{services,repositories,actions}`)
 - **Tests**: Top-level `tests/` folder grouped by task name (`tests/task-08/`, `tests/task-10/`, etc.)
 - **Static Data & Assets**: `public/data/events.json` + `public/images/events/` (100% local JSON, Vercel/Netlify standalone)
+- **Global Providers**: `src/common/providers/` (`AppUIProvider.tsx` — global UI context & Framer Motion `reducedMotion="user"`)
 
 ---
 
@@ -52,3 +53,13 @@ Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 - **Subtask 11 (`[x]`)**: Wrapped dashboard in `<MotionConfig reducedMotion="user">`; added page-load header/hero entrances, staggered card reveals, `AnimatePresence` + `layout` filter reordering, `layoutId` active category pill, spring heart pop, smooth drawer slide/backdrop transitions, theme toggle rotation + surface color transitions, scroll-triggered skyline parallax (`useScroll` + `useTransform`) and `whileInView` heading reveal, plus `(pointer: fine)` 3D card tilt (`useIsFinePointer`). Verified `vitest`, `tsc`, `lint`, and `build`.
 - **Subtask 12 (`[x]`)**: Added `tests/task-12/edge-cases.test.ts` (3 tests); verified `vitest` (4 files, 16 tests), `tsc`, `lint`, and `next build`; verified live `next start` SSR HTML (`200 OK`, skip link present, `H1Count=1`, all 16 events streamed without JS, `/data/events.json` `200 OK`, all 16 images `200 OK`). *Note*: Live Chrome DevTools inspection (`320`–`1920`, 200% zoom, visual dark/light, live keyboard focus) was blocked by missing `DevToolsActivePort` and remains to be spot-checked manually in Chrome.
 - **Subtask 13 (`[x]`)**: Updated `README.md` with setup, architecture/technical decisions, AI disclosure, and Vercel deploy guide; added `docs/ER_DIAGRAM.md` (Mermaid), `docs/DATA_DOCUMENTATION.md`, and `docs/night-owl.postman_collection.json` (`docs/WALKTHROUGH_SCRIPT.md` kept local/untracked). Verified Postman JSON, `vitest`, `tsc`, `lint`, and `build`.
+
+---
+
+## Refactor Tracking
+
+| # | Refactor | Scope & Deliverables | Verification | Status |
+| :---: | :--- | :--- | :--- | :---: |
+| **R1** | **Separate Global UI Provider from Dashboard Layout** | Extracted `AppUIProvider` (`src/common/providers/AppUIProvider.tsx`) wrapped in `src/app/layout.tsx` (logic + `MotionConfig` only) and `DashboardShell` (`src/app/dashboard/components/DashboardShell.tsx`, pure layout UI only), removing mixed `DashboardUIContext.tsx`. | `next typegen`, `vitest`, `tsc`, `lint`, `build` | `[x]` |
+| **R2** | **Self-Contained `README.md` Walkthrough** | Expanded `README.md` with full module/component coding explanations and inline Mermaid ER diagram reflecting `AppUIProvider` & `DashboardShell`. | `vitest`, `tsc`, `lint`, `build` | `[x]` |
+| **R3** | **Final Submission Cleanup (Deferred to End)** | Remove prompt/agentic files (`ASSIGNMENT.md`, `BUILD_PROMPT.md`, `TASKS.md`, `.agents/`, unused starter `public/*.svg`, and custom rules in `AGENTS.md`) once all UI/code tweaks are finished. | Pending final sign-off | `[ ]` |

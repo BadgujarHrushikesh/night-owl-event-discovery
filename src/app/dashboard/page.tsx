@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { DashboardChrome, DashboardUIProvider } from "./components/DashboardUIContext";
 import { DashboardEventsLoader } from "./components/DashboardEventsLoader";
+import { DashboardShell } from "./components/DashboardShell";
 import { EventGridSkeleton } from "./components/EventGridSkeleton";
 import { HeroSection } from "./components/HeroSection";
 
@@ -10,12 +10,10 @@ import { HeroSection } from "./components/HeroSection";
  */
 export default function DashboardPage() {
   return (
-    <DashboardUIProvider>
-      <DashboardChrome hero={<HeroSection />}>
-        <Suspense fallback={<EventGridSkeleton />}>
-          <DashboardEventsLoader />
-        </Suspense>
-      </DashboardChrome>
-    </DashboardUIProvider>
+    <DashboardShell hero={<HeroSection />}>
+      <Suspense fallback={<EventGridSkeleton />}>
+        <DashboardEventsLoader />
+      </Suspense>
+    </DashboardShell>
   );
 }

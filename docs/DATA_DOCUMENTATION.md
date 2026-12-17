@@ -1,6 +1,6 @@
 # Data & Static Endpoint Documentation
 
-Night Owl Event Discovery uses **no backend server or Next.js API routes** (`ASSIGNMENT.md` constraint: *"No backend APIs; local JSON only"*). All event records live in `public/data/events.json` and are served statically at `/data/events.json`.
+Night Owl Event Discovery uses **no backend server or Next.js API routes**—all event records live in `public/data/events.json` and are served statically at `/data/events.json`.
 
 ---
 

@@ -8,6 +8,7 @@ import {
   useClientLocalDate,
   useSavedEvents,
 } from "@/app/dashboard/helpers";
+import { useAppUI } from "@/common/providers";
 import type {
   CategoryFilterValue,
   DateFilterValue,
@@ -15,7 +16,6 @@ import type {
   EventFilterState,
 } from "@/modules/domain/interfaces";
 import { filterAndSortEvents } from "@/modules/domain/validators";
-import { useDashboardUI } from "./DashboardUIContext";
 import { EmptyState } from "./EmptyState";
 import { EventGrid } from "./EventGrid";
 import { FilterBar } from "./FilterBar";
@@ -40,7 +40,7 @@ export function DashboardInteractiveView({
     setSavedCount,
     isSavedDrawerOpen,
     closeSavedDrawer,
-  } = useDashboardUI();
+  } = useAppUI();
   const prefersReducedMotion = useReducedMotion();
   const referenceDate = useClientLocalDate(serverNowIso);
   const {

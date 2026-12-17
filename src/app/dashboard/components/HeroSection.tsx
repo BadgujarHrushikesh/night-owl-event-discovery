@@ -10,7 +10,7 @@ import {
 import { DASHBOARD_HERO_COPY } from "@/app/dashboard/constants";
 import { Button } from "@/common/components";
 import { LANDMARK_IDS } from "@/common/constants";
-import { useDashboardUI } from "./DashboardUIContext";
+import { useAppUI } from "@/common/providers";
 
 const HERO_STATS = [
   { label: DASHBOARD_HERO_COPY.STAT_EVENTS_LABEL, value: "16+" },
@@ -31,7 +31,7 @@ const HERO_STATS = [
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const { openSavedDrawer, savedCount } = useDashboardUI();
+  const { openSavedDrawer, savedCount } = useAppUI();
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
