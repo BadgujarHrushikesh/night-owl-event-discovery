@@ -28,6 +28,7 @@ These instructions apply across `night-owl-event-discovery` before writing or mo
 6. **Workspace hygiene**:
    - Do not edit or remove the Next.js-managed `<!-- BEGIN:nextjs-agent-* -->` blocks below.
    - Do not add unused dependencies or leave dead code/files behind.
+   - **Git commit & push approval**: Never run `git commit` or `git push` unless the user explicitly asks or answers **Yes** to a direct confirmation prompt for that specific commit or push.
 
 ## Verification
 

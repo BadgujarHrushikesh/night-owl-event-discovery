@@ -29,6 +29,7 @@ Follow this procedure before and during code changes in `night-owl-event-discove
 - Write strictly typed TypeScript (no `any`), small focused functions, and semantic, accessible JSX.
 - Wrap dynamic or uncached async boundaries appropriately so static shells and `cacheComponents` builds succeed.
 - Keep edits scoped to the requested change and preserve existing comments/managed blocks.
+- **Git safety**: Never run `git commit` or `git push` on your own. Always ask for explicit **Yes / No** confirmation from the user before every commit and every push.
 
 ## 4. Verify
 
