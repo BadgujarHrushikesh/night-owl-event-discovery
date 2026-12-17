@@ -2,12 +2,21 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { DASHBOARD_FILTER_COPY } from "@/app/dashboard/constants";
-import { useClientLocalDate } from "@/app/dashboard/helpers";
-import { DATE_FILTER_KEYS, DOMAIN_LIMITS } from "@/modules/config";
-import type { EventClientModel, EventFilterState } from "@/modules/domain/interfaces";
+import {
+  DEFAULT_EVENT_FILTERS,
+  useClientLocalDate,
+} from "@/app/dashboard/helpers";
+import type {
+  CategoryFilterValue,
+  DateFilterValue,
+  EventClientModel,
+  EventFilterState,
+} from "@/modules/domain/interfaces";
 import { filterAndSortEvents } from "@/modules/domain/validators";
 import { useDashboardUI } from "./DashboardUIContext";
+import { EmptyState } from "./EmptyState";
 import { EventGrid } from "./EventGrid";
+import { FilterBar } from "./FilterBar";
 
 export interface DashboardInteractiveViewProps {
   initialEvents: ReadonlyArray<EventClientModel>;
@@ -16,15 +25,24 @@ export interface DashboardInteractiveViewProps {
 
 /**
  * Client coordinator for the streamed dashboard feed.
- * Uses `useClientLocalDate` for zero hydration mismatch and local-timezone accuracy.
+ * Combines Header search with FilterBar controls using AND semantics and renders
+ * the custom sleepy-owl EmptyState when zero events match.
  */
 export function DashboardInteractiveView({
   initialEvents,
   serverNowIso,
 }: DashboardInteractiveViewProps) {
-  const { searchQuery, setSavedCount } = useDashboardUI();
+  const { searchQuery, setSearchQuery, setSavedCount } = useDashboardUI();
   const referenceDate = useClientLocalDate(serverNowIso);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
+  const [category, setCategory] = useState<CategoryFilterValue>(
+    DEFAULT_EVENT_FILTERS.category
+  );
+  const [dateRange, setDateRange] = useState<DateFilterValue>(
+    DEFAULT_EVENT_FILTERS.dateRange
+  );
+  const [maxPrice, setMaxPrice] = useState<number>(DEFAULT_EVENT_FILTERS.maxPrice);
+  const [freeOnly, setFreeOnly] = useState<boolean>(DEFAULT_EVENT_FILTERS.freeOnly);
 
   useEffect(() => {
     setSavedCount(savedIds.size);
@@ -42,16 +60,29 @@ export function DashboardInteractiveView({
     });
   };
 
-  const visibleEvents = useMemo(() => {
-    const baseFilters: EventFilterState = {
+  const handleClearAllFilters = (): void => {
+    setSearchQuery(DEFAULT_EVENT_FILTERS.search);
+    setCategory(DEFAULT_EVENT_FILTERS.category);
+    setDateRange(DEFAULT_EVENT_FILTERS.dateRange);
+    setMaxPrice(DEFAULT_EVENT_FILTERS.maxPrice);
+    setFreeOnly(DEFAULT_EVENT_FILTERS.freeOnly);
+  };
+
+  const filters: EventFilterState = useMemo(
+    () => ({
       search: searchQuery,
-      category: "all",
-      dateRange: DATE_FILTER_KEYS.ANY,
-      maxPrice: DOMAIN_LIMITS.MAX_PRICE_INR,
-      freeOnly: false,
-    };
-    return filterAndSortEvents(initialEvents, baseFilters, referenceDate);
-  }, [initialEvents, referenceDate, searchQuery]);
+      category,
+      dateRange,
+      maxPrice,
+      freeOnly,
+    }),
+    [searchQuery, category, dateRange, maxPrice, freeOnly]
+  );
+
+  const visibleEvents = useMemo(
+    () => filterAndSortEvents(initialEvents, filters, referenceDate),
+    [initialEvents, filters, referenceDate]
+  );
 
   const countWord =
     visibleEvents.length === 1
@@ -82,12 +113,25 @@ export function DashboardInteractiveView({
         </p>
       </div>
 
-      <EventGrid
-        events={visibleEvents}
-        savedIds={savedIds}
-        onToggleSave={handleToggleSave}
-        referenceDate={referenceDate}
+      <FilterBar
+        filters={filters}
+        onCategoryChange={setCategory}
+        onDateRangeChange={setDateRange}
+        onMaxPriceChange={setMaxPrice}
+        onFreeOnlyChange={setFreeOnly}
+        onClearAll={handleClearAllFilters}
       />
+
+      {visibleEvents.length === 0 ? (
+        <EmptyState onClearFilters={handleClearAllFilters} />
+      ) : (
+        <EventGrid
+          events={visibleEvents}
+          savedIds={savedIds}
+          onToggleSave={handleToggleSave}
+          referenceDate={referenceDate}
+        />
+      )}
     </div>
   );
 }

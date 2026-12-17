@@ -4,4 +4,9 @@ export {
   getRelativeDayBadge,
   type FormattedEventSchedule,
 } from "./event-presentation.helper";
+export {
+  countActiveFilters,
+  DEFAULT_EVENT_FILTERS,
+  hasActiveFilters,
+} from "./filter-state.helper";
 export { useClientLocalDate } from "./use-client-local-date";
