@@ -7,7 +7,7 @@ import {
   isThisWeekendLocal,
   matchesDateFilter,
   resolveEventLocalDate,
-} from "@/modules/domain/validators";
+} from "@/modules/config/validators";
 
 const SAMPLE_EVENTS: ReadonlyArray<EventClientModel> = [
   {

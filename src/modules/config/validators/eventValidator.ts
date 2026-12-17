@@ -5,10 +5,24 @@ import type {
   EventValidationIssue,
   EventValidationResult,
 } from "@/modules/domain/interfaces";
-import { extractEventRecordsFromPayload } from "@/modules/domain/mappers";
 
 const VALID_CATEGORIES = new Set<string>(Object.values(CATEGORY_KEYS));
 const TIME_24H_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+function extractRecords(payload: unknown): ReadonlyArray<unknown> | null {
+  if (Array.isArray(payload)) {
+    return payload;
+  }
+  if (
+    typeof payload === "object" &&
+    payload !== null &&
+    "data" in payload &&
+    Array.isArray((payload as { data: unknown }).data)
+  ) {
+    return (payload as { data: ReadonlyArray<unknown> }).data;
+  }
+  return null;
+}
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
@@ -43,7 +57,7 @@ function validateRequiredString(
  * Accepts either a bare array or a `{ data: [...] }` envelope and collects all field issues.
  */
 export function validateEventsPayload(payload: unknown): EventValidationResult {
-  const records = extractEventRecordsFromPayload(payload);
+  const records = extractRecords(payload);
   if (!records) {
     return {
       valid: false,

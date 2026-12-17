@@ -10,4 +10,6 @@ export type {
   EventsServerEnvelopeDto,
   EventValidationIssue,
   EventValidationResult,
-} from "./event.interface";
+  GetEventsInformationOptions,
+  GetEventsServiceRequest,
+} from "./IEventData";

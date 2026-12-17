@@ -1,1 +1,1 @@
-export { eventsRepository } from "./events.repository";
+export { EventRepository } from "./eventRepository";

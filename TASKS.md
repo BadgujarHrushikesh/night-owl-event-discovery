@@ -10,8 +10,8 @@ Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 ## Architecture Reference
 
 - **UI & Routes**: `src/app/page.tsx` + `src/app/dashboard/` (`page.tsx`, `loading.tsx`, `components/`, `helpers/`, `constants/index.ts`)
-- **Reusable UI & Shared Utilities**: `src/common/` (`components/`, `helpers/`, `constants/index.ts`, `services/fetch.service.ts`)
-- **API / Data Layer**: `src/modules/` (`config/index.ts`, `domain/{interfaces,mappers,validators}`, `data/{services,repositories,actions}`)
+- **Reusable UI & Shared Utilities**: `src/common/` (`components/`, `helpers/`, `constants/index.ts`, `services/fetchService.ts`)
+- **API / Data Layer**: `src/modules/` (`config/{index.ts,helpers/,validators/}`, `domain/{interfaces/IEventData.ts,mappers/eventMapper.ts,usecases/}`, `data/{services,repositories}`)
 - **Tests**: Top-level `tests/` folder grouped by task name (`tests/task-08/`, `tests/task-10/`, etc.)
 - **Static Data & Assets**: `public/data/events.json` + `public/images/events/` (100% local JSON, Vercel/Netlify standalone)
 - **Global Providers**: `src/common/providers/` (`AppUIProvider.tsx` — global UI context & Framer Motion `reducedMotion="user"`)
@@ -63,3 +63,5 @@ Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 | **R1** | **Separate Global UI Provider from Dashboard Layout** | Extracted `AppUIProvider` (`src/common/providers/AppUIProvider.tsx`) wrapped in `src/app/layout.tsx` (logic + `MotionConfig` only) and `DashboardShell` (`src/app/dashboard/components/DashboardShell.tsx`, pure layout UI only), removing mixed `DashboardUIContext.tsx`. | `next typegen`, `vitest`, `tsc`, `lint`, `build` | `[x]` |
 | **R2** | **Self-Contained `README.md` Walkthrough** | Expanded `README.md` with full module/component coding explanations and inline Mermaid ER diagram reflecting `AppUIProvider` & `DashboardShell`. | `vitest`, `tsc`, `lint`, `build` | `[x]` |
 | **R3** | **Final Submission Cleanup (Deferred to End)** | Remove prompt/agentic files (`ASSIGNMENT.md`, `BUILD_PROMPT.md`, `TASKS.md`, `.agents/`, unused starter `public/*.svg`, and custom rules in `AGENTS.md`) once all UI/code tweaks are finished. | Pending final sign-off | `[ ]` |
+| **R4** | **Usecase / Repository / Service & Mapper Refactor** | Placed `"use server"` `getEventsInformationUsecase` in `src/modules/domain/usecases/` (client–server fence), removed `data/actions/`, kept `EventRepository` as pure mapping object, `getEventsService` for local JSON + status error map, and `eventMapper.ts` (`"local-json"` only). | `next typegen`, `vitest`, `tsc`, `lint`, `build` | `[x]` |
+| **R5** | **Move Validators & Helper to Config; Standardize Filenames** | Moved `validators/` and `helpers/` (`jsonReaderHelper.ts`) into `src/modules/config/`; renamed interface file to `IEventData.ts` and standardized all utility/helper/service/test filenames to camelCase (`fetchService.ts`, `eventValidator.ts`, `eventFilterRules.ts`, `eventPresentationHelper.ts`, `filterStateHelper.ts`, `savedEventsHelper.ts`, `useClientLocalDate.ts`, `useIsFinePointer.ts`, `useSavedEvents.ts`). | `next typegen`, `vitest`, `tsc`, `lint`, `build` | `[x]` |

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { STORAGE_KEYS } from "@/common/constants";
 import type { EventClientModel } from "@/modules/domain/interfaces";
-import { sharedSavedEventsStore } from "./saved-events.helper";
+import { sharedSavedEventsStore } from "./savedEventsHelper";
 
 export interface UseSavedEventsResult {
   savedIds: ReadonlySet<string>;

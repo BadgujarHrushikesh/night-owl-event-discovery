@@ -6,5 +6,5 @@ export {
   matchesDateFilter,
   resolveEventLocalDate,
   toLocalMidnight,
-} from "./event-filter.rules";
-export { validateEventsPayload } from "./event.validator";
+} from "./eventFilterRules";
+export { validateEventsPayload } from "./eventValidator";

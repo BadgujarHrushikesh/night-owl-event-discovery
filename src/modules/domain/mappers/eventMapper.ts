@@ -1,11 +1,27 @@
+import { DATA_SOURCE_CONFIG } from "@/modules/config";
 import type {
   EventClientModel,
+  EventsCollectionResult,
   EventServerDto,
+  GetEventsInformationOptions,
+  GetEventsServiceRequest,
 } from "@/modules/domain/interfaces";
+import { validateEventsPayload } from "@/modules/config/validators";
+
+/**
+ * Maps incoming usecase options into the normalized service request shape.
+ */
+export function mapGetEventsRequest(
+  options: GetEventsInformationOptions = {}
+): GetEventsServiceRequest {
+  return {
+    delayMs: options.delayMs ?? DATA_SOURCE_CONFIG.SIMULATED_API_DELAY_MS,
+  };
+}
 
 /**
  * Extracts raw event records from either a bare JSON array (`public/data/events.json`)
- * or an enveloped REST payload (`{ data: [...] }`) for seamless future API migration.
+ * or an enveloped payload (`{ data: [...] }`).
  */
 export function extractEventRecordsFromPayload(
   payload: unknown
@@ -54,4 +70,30 @@ export function mapEventDtosToClientList(
   dtos: ReadonlyArray<EventServerDto>
 ): ReadonlyArray<EventClientModel> {
   return dtos.map(mapEventDtoToClient);
+}
+
+/**
+ * Validates the raw service JSON payload and maps Server DTOs into the consistent
+ * client `EventsCollectionResult` returned by `getEventsInformationUsecase`.
+ */
+export function mapGetEventsResponse(
+  rawPayload: unknown
+): EventsCollectionResult {
+  const validation = validateEventsPayload(rawPayload);
+
+  if (!validation.valid) {
+    const summary = validation.issues
+      .slice(0, 3)
+      .map((issue) => `${issue.field}: ${issue.message}`)
+      .join("; ");
+    throw new Error(`Invalid events payload: ${summary}`);
+  }
+
+  const events = mapEventDtosToClientList(validation.events);
+  return {
+    events,
+    totalCount: events.length,
+    source: DATA_SOURCE_CONFIG.LOCAL_JSON_SOURCE,
+    fetchedAtIso: new Date().toISOString(),
+  };
 }

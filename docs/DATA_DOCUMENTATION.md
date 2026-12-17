@@ -35,7 +35,7 @@ Night Owl Event Discovery uses **no backend server or Next.js API routes**—all
 
 ## 2. Schema & Runtime Validation (`validateEventsPayload`)
 
-Every payload passes through `src/modules/domain/validators/event.validator.ts` inside `eventsRepository`:
+Every payload passes through `src/modules/config/validators/eventValidator.ts` inside `mapGetEventsResponse`:
 
 | Field | Type | Constraints |
 | :--- | :--- | :--- |
@@ -54,17 +54,19 @@ Every payload passes through `src/modules/domain/validators/event.validator.ts` 
 
 ---
 
-## 3. Data Pipeline & Future Backend Migration
+## 3. Data Pipeline (`Usecase → EventRepository → getEventsService`)
 
 The UI never imports `events.json` directly. Data flows strictly through:
 
 ```text
 DashboardEventsLoader (RSC + Suspense)
-  └─▶ getEventsAction (src/modules/data/actions/events.actions.ts)
-        └─▶ eventsRepository (validates + maps Server DTO -> EventClientModel)
-              └─▶ eventsService (src/modules/data/services/events.service.ts)
-                    └─▶ readLocalEventsJsonPayload + FetchService (2200ms simulated delay)
+  └─▶ getEventsInformationUsecase (src/modules/domain/usecases/getEventsInformationUsecase.ts)
+        ├─▶ mapGetEventsRequest (src/modules/domain/mappers/eventMapper.ts)
+        ├─▶ EventRepository.getEventsInformation (src/modules/data/repositories/eventRepository.ts)
+        │     └─▶ getEventsService (src/modules/data/services/getEventsService.ts)
+        │           └─▶ readLocalEventsJsonPayload + FetchService (2200ms simulated delay)
+        └─▶ mapGetEventsResponse (validates + maps Server DTO -> EventClientModel)
 ```
 
-- **Server DTO → Client Mapper (`src/modules/domain/mappers/event.mapper.ts`)**: `extractEventRecordsFromPayload` accepts either a bare JSON array or an enveloped `{ data: [...], meta: {...} }` REST response, and `mapEventDtoToClient` strips any backend-only metadata (`internalCode`, `organizerEmail`, `capacity`, `audit`) before data reaches UI components.
-- **Migrating to a live API later**: Point `eventsService.fetchRawEvents` at `fetchService.get("/api/events")`—no repository, action, or React component changes are required.
+- **Server DTO → Client Mapper (`src/modules/domain/mappers/eventMapper.ts`)**: `extractEventRecordsFromPayload` accepts either a bare JSON array or an enveloped `{ data: [...], meta: {...} }` payload, and `mapEventDtoToClient` strips any backend-only metadata (`internalCode`, `organizerEmail`, `capacity`, `audit`) before data reaches UI components.
+- **Status-Code Error Mapping (`src/modules/data/services/getEventsService.ts`)**: `mapServiceErrorByStatusCode` normalizes errors using `SERVICE_STATUS_ERROR_MAP` (`400`, `401`, `403`, `404`, `408`, `500`, `502`, `503`).

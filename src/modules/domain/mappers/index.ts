@@ -2,4 +2,6 @@ export {
   extractEventRecordsFromPayload,
   mapEventDtosToClientList,
   mapEventDtoToClient,
-} from "./event.mapper";
+  mapGetEventsRequest,
+  mapGetEventsResponse,
+} from "./eventMapper";

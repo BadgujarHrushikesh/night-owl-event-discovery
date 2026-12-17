@@ -15,7 +15,7 @@ import type {
   EventClientModel,
   EventFilterState,
 } from "@/modules/domain/interfaces";
-import { filterAndSortEvents } from "@/modules/domain/validators";
+import { filterAndSortEvents } from "@/modules/config/validators";
 import { EmptyState } from "./EmptyState";
 import { EventGrid } from "./EventGrid";
 import { FilterBar } from "./FilterBar";

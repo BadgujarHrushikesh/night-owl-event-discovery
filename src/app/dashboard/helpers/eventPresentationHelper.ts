@@ -2,7 +2,7 @@ import { EVENT_CARD_COPY } from "@/app/dashboard/constants";
 import { formatEventDate, formatTime12h } from "@/common/helpers";
 import { CATEGORY_KEYS } from "@/modules/config";
 import type { EventCategory } from "@/modules/domain/interfaces";
-import { resolveEventLocalDate } from "@/modules/domain/validators";
+import { resolveEventLocalDate } from "@/modules/config/validators";
 
 /**
  * Uniform category pill badge tokens mapped by EventCategory (avoids if/else chains).

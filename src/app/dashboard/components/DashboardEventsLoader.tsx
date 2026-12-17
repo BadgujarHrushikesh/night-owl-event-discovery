@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { getEventsAction } from "@/modules/data/actions";
+import { getEventsInformationUsecase } from "@/modules/domain/usecases";
 import { DashboardInteractiveView } from "./DashboardInteractiveView";
 
 /**
@@ -9,7 +9,7 @@ import { DashboardInteractiveView } from "./DashboardInteractiveView";
  */
 export async function DashboardEventsLoader() {
   await connection();
-  const { events, fetchedAtIso } = await getEventsAction();
+  const { events, fetchedAtIso } = await getEventsInformationUsecase();
 
   return (
     <DashboardInteractiveView

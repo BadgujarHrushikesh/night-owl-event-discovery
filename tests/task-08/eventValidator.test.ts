@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { CATEGORY_KEYS } from "@/modules/config";
 import type { EventServerDto } from "@/modules/domain/interfaces";
 import { mapEventDtoToClient } from "@/modules/domain/mappers";
-import { validateEventsPayload } from "@/modules/domain/validators";
+import { validateEventsPayload } from "@/modules/config/validators";
 
 describe("event.validator & event.mapper", () => {
   it("validates public/data/events.json cleanly with >= 16 events", () => {

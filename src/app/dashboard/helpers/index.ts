@@ -3,12 +3,12 @@ export {
   formatEventSchedule,
   getRelativeDayBadge,
   type FormattedEventSchedule,
-} from "./event-presentation.helper";
+} from "./eventPresentationHelper";
 export {
   countActiveFilters,
   DEFAULT_EVENT_FILTERS,
   hasActiveFilters,
-} from "./filter-state.helper";
+} from "./filterStateHelper";
 export {
   createSavedEventsStore,
   parseSavedEventIds,
@@ -17,10 +17,10 @@ export {
   type SavedEventsSnapshot,
   type SavedEventsStorageAdapter,
   type SavedEventsStore,
-} from "./saved-events.helper";
-export { useClientLocalDate } from "./use-client-local-date";
-export { useIsFinePointer } from "./use-is-fine-pointer";
+} from "./savedEventsHelper";
+export { useClientLocalDate } from "./useClientLocalDate";
+export { useIsFinePointer } from "./useIsFinePointer";
 export {
   useSavedEvents,
   type UseSavedEventsResult,
-} from "./use-saved-events";
+} from "./useSavedEvents";

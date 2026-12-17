@@ -2,13 +2,15 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { formatPriceInr, formatTime12h } from "@/common/helpers";
+import { FetchServiceError } from "@/common/services/fetchService";
 import { DATA_SOURCE_CONFIG, DATE_FILTER_KEYS } from "@/modules/config";
-import { eventsRepository } from "@/modules/data/repositories";
-import { filterAndSortEvents } from "@/modules/domain/validators";
+import { mapServiceErrorByStatusCode } from "@/modules/data/services";
+import { getEventsInformationUsecase } from "@/modules/domain/usecases";
+import { filterAndSortEvents } from "@/modules/config/validators";
 
-describe("edge cases & end-to-end repository (task-12)", () => {
-  it("loads and maps >= 16 Mumbai events via eventsRepository including free, today, next-month, and long-title", async () => {
-    const result = await eventsRepository.getEvents({ delayMs: 0 });
+describe("edge cases & end-to-end usecase (task-12)", () => {
+  it("loads and maps >= 16 Mumbai events via getEventsInformationUsecase including free, today, next-month, and long-title", async () => {
+    const result = await getEventsInformationUsecase({ delayMs: 0 });
 
     expect(result.source).toBe("local-json");
     expect(result.totalCount).toBeGreaterThanOrEqual(16);
@@ -26,11 +28,32 @@ describe("edge cases & end-to-end repository (task-12)", () => {
     expect(existsSync(fallbackPath)).toBe(true);
   });
 
+  it("maps service errors cleanly by status and error code", () => {
+    const err404 = mapServiceErrorByStatusCode(
+      new FetchServiceError("Not found", {
+        code: "HTTP",
+        status: 404,
+        url: "/data/events.json",
+      })
+    );
+    expect(err404.message).toContain("[NOT_FOUND 404]");
+
+    const errTimeout = mapServiceErrorByStatusCode(
+      new FetchServiceError("Timeout", {
+        code: "TIMEOUT",
+        url: "/data/events.json",
+      })
+    );
+    expect(errTimeout.message).toContain("[TIMEOUT 408]");
+
+    const errMalformed = mapServiceErrorByStatusCode(new SyntaxError("Bad JSON"));
+    expect(errMalformed.message).toContain("[INVALID_RESPONSE 502]");
+  });
+
   it("handles zero, one, and many filtered results cleanly", async () => {
-    const { events } = await eventsRepository.getEvents({ delayMs: 0 });
+    const { events } = await getEventsInformationUsecase({ delayMs: 0 });
     const fixedDate = new Date(2026, 11, 16, 20, 0, 0);
 
-    // Zero results
     const zeroResults = filterAndSortEvents(
       events,
       {
@@ -44,7 +67,6 @@ describe("edge cases & end-to-end repository (task-12)", () => {
     );
     expect(zeroResults).toHaveLength(0);
 
-    // Single result (unique long-title Ballard Estate event)
     const oneResult = filterAndSortEvents(
       events,
       {
@@ -59,7 +81,6 @@ describe("edge cases & end-to-end repository (task-12)", () => {
     expect(oneResult).toHaveLength(1);
     expect(oneResult[0]?.id).toBe("evt-09");
 
-    // Many results
     const manyResults = filterAndSortEvents(
       events,
       {

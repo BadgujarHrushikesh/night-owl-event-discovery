@@ -114,11 +114,25 @@ export interface EventValidationResult {
 }
 
 /**
- * Repository return contract consumed by Server Actions and page loaders.
+ * Input options accepted by `getEventsInformationUsecase`.
+ */
+export interface GetEventsInformationOptions {
+  delayMs?: number;
+}
+
+/**
+ * Normalized request payload passed from the usecase into `EventRepository` / `getEventsService`.
+ */
+export interface GetEventsServiceRequest {
+  delayMs: number;
+}
+
+/**
+ * Repository return contract consumed by Server Action usecases and page loaders.
  */
 export interface EventsCollectionResult {
   events: ReadonlyArray<EventClientModel>;
   totalCount: number;
-  source: "local-json" | "api";
+  source: "local-json";
   fetchedAtIso: string;
 }

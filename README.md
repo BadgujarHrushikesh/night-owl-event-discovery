@@ -62,18 +62,19 @@ Open [http://localhost:3000](http://localhost:3000) (or `/dashboard`).
 │   │   ├── constants/index.ts           # Shared app routes, storage keys, INR config, a11y labels
 │   │   ├── helpers/                     # cn, AbortSignal wait, INR/date/time formatters, safe localStorage
 │   │   ├── providers/AppUIProvider.tsx  # Global UI context + MotionConfig reducedMotion="user" (logic only)
-│   │   └── services/fetch.service.ts    # Extendable FetchService with timeout + 2200ms simulated delay
+│   │   └── services/fetchService.ts     # Extendable FetchService with timeout + 2200ms simulated delay
 │   ├── modules/
-│   │   ├── config/index.ts              # Data paths, simulated delay config, domain enums
+│   │   ├── config/
+│   │   │   ├── index.ts                 # Data paths, simulated delay config, status error map, domain enums
+│   │   │   ├── helpers/jsonReaderHelper.ts # Static-scoped local JSON reader
+│   │   │   └── validators/              # eventValidator.ts & eventFilterRules.ts
 │   │   ├── domain/
-│   │   │   ├── interfaces/              # interface-first client models & future-proof server DTOs
-│   │   │   ├── mappers/                 # Strips backend-only fields before reaching UI
-│   │   │   └── validators/              # Runtime JSON schema validator & pure filter/date/sort rules
+│   │   │   ├── interfaces/IEventData.ts # interface-first client models & future-proof server DTOs
+│   │   │   ├── mappers/eventMapper.ts   # Request & response mappers (strips backend-only fields)
+│   │   │   └── usecases/                # getEventsInformationUsecase ("use server" client-server fence)
 │   │   └── data/
-│   │       ├── helpers/                 # Static-scoped JSON reader helper
-│   │       ├── services/                # Data transport layer
-│   │       ├── repositories/            # Coordinates transport + validation + DTO mapping
-│   │       └── actions/                 # "use server" entry point (getEventsAction)
+│   │       ├── services/                # getEventsService (headers, endpoint, local JSON + error map)
+│   │       └── repositories/            # EventRepository (maps usecase keys to services)
 │   └── app/
 │       ├── layout.tsx & globals.css     # Google fonts, zero-flash theme script, @theme inline tokens
 │       ├── page.tsx                     # Renders the dashboard at `/`
@@ -90,22 +91,24 @@ Open [http://localhost:3000](http://localhost:3000) (or `/dashboard`).
 
 ## Coding Explanations & Design Decisions
 
-### 1. Strict Data Layer (`Server Action → Repository → Service`)
-- **`FetchService` (`src/common/services/fetch.service.ts`)**: An extendable HTTP/JSON utility supporting query serialization, `AbortSignal`-aware timeouts, structured `FetchServiceError` handling, and a configurable `delayMs` (`2200ms` in `src/modules/config/index.ts`) so static JSON reads demonstrate realistic loading skeleton UX.
-- **`readLocalEventsJsonPayload` (`src/modules/data/helpers/json-reader.helper.ts`)**: Uses static `path.join(process.cwd(), "public", "data", "events.json")` on the server (so Next.js Turbopack traces only `events.json`, not the entire project) and falls back to `fetchService.get("/data/events.json")` if ever called in the browser.
-- **`eventsService` → `eventsRepository` → `getEventsAction`**: `eventsService` handles raw transport; `eventsRepository` runs `validateEventsPayload()` and maps `EventServerDto[]` → `EventClientModel[]` via `mapEventDtosToClientList()`, stripping any internal backend metadata (`internalCode`, `organizerEmail`, `capacity`, `audit`); `getEventsAction` (`"use server"`) exposes the clean boundary to App Router pages.
+### 1. Strict Data Layer (`Usecase → EventRepository → getEventsService`)
+- **`FetchService` (`src/common/services/fetchService.ts`)**: Extendable HTTP/JSON utility supporting query serialization, `AbortSignal`-aware timeouts, structured `FetchServiceError` handling, and a configurable `delayMs` (`2200ms` in `src/modules/config/index.ts`) so static JSON reads demonstrate realistic loading skeleton UX.
+- **`readLocalEventsJsonPayload` (`src/modules/config/helpers/jsonReaderHelper.ts`)**: Uses static `path.join(process.cwd(), "public", "data", "events.json")` on the server (so Next.js Turbopack traces only `events.json`, not the entire project) and `fetchService.get("/data/events.json")` in browser contexts.
+- **`getEventsService` (`src/modules/data/services/getEventsService.ts`)**: Configures `endpoint` and `headers`, loads `public/data/events.json`, and maps failures by HTTP/error code (`SERVICE_STATUS_ERROR_MAP`).
+- **`EventRepository` (`src/modules/data/repositories/eventRepository.ts`)**: Pure mapping object (`{ getEventsInformation: getEventsService }`) linking usecases to server-side services.
+- **`getEventsInformationUsecase` (`src/modules/domain/usecases/getEventsInformationUsecase.ts`)**: `"use server"` client–server fence running `mapGetEventsRequest` → `EventRepository.getEventsInformation` → `mapGetEventsResponse` (`validateEventsPayload` + `mapEventDtoToClient`, stripping internal backend metadata) and returning a consistent `EventsCollectionResult` (`source: "local-json"`).
 
 ### 2. Zero-Flash Theme & Next.js 16 Partial Prerender Streaming
 - **Zero-Flash Theme (`src/app/layout.tsx`, `src/common/components/ThemeToggle.tsx`, `src/app/globals.css`)**: A tiny synchronous `<script>` in `<head>` reads `localStorage` (`night-owl-theme`) and sets `data-theme` (`dark` default, or `light`) before first paint. `ThemeToggle` renders both sun and moon SVGs controlled by `[html[data-theme='...']_&]` CSS rules, avoiding hydration mismatches and synchronizing across tabs via `window` `"storage"` events.
-- **Immediate App Shell + Streamed Feed (`src/app/layout.tsx`, `src/app/dashboard/page.tsx`, `DashboardShell.tsx`, `DashboardEventsLoader.tsx`)**: `AppUIProvider` wraps the app globally in `src/app/layout.tsx` (keeping state/context logic cleanly separated from UI), while `DashboardShell` composes `Header`, `HeroSection`, and `Footer` outside `<Suspense>`. Inside `<Suspense fallback={<EventGridSkeleton />}>`, `DashboardEventsLoader` calls `await connection()` (Next.js 16 Cache Components API) and awaits `getEventsAction()`, streaming all 16 event cards after ~2.2 seconds—even if JavaScript is disabled.
+- **Immediate App Shell + Streamed Feed (`src/app/layout.tsx`, `src/app/dashboard/page.tsx`, `DashboardShell.tsx`, `DashboardEventsLoader.tsx`)**: `AppUIProvider` wraps the app globally in `src/app/layout.tsx` (keeping state/context logic cleanly separated from UI), while `DashboardShell` composes `Header`, `HeroSection`, and `Footer` outside `<Suspense>`. Inside `<Suspense fallback={<EventGridSkeleton />}>`, `DashboardEventsLoader` calls `await connection()` (Next.js 16 Cache Components API) and awaits `getEventsInformationUsecase()`, streaming all 16 event cards after ~2.2 seconds—even if JavaScript is disabled.
 
 ### 3. Relative Scheduling, Local Timezone Parity & Filtering
-- **Relative `daysFromToday` (`src/modules/domain/validators/event-filter.rules.ts`)**: Events store integer day offsets (`0`–`38`) rather than fixed dates so `Today`, `This weekend`, and `This month` always return rich matches on any review date. `resolveEventLocalDate`, `isThisWeekendLocal`, and `isThisMonthLocal` normalize to local midnight to handle weekend rollovers and month-end/year-end boundaries cleanly.
-- **Zero-Mismatch Client Date (`src/app/dashboard/helpers/use-client-local-date.ts`)**: Uses `useSyncExternalStore` so SSR and initial hydration match `serverNowIso`, then updates cleanly to the user's browser calendar day without `useEffect` cascading renders.
+- **Relative `daysFromToday` (`src/modules/config/validators/eventFilterRules.ts`)**: Events store integer day offsets (`0`–`38`) rather than fixed dates so `Today`, `This weekend`, and `This month` always return rich matches on any review date. `resolveEventLocalDate`, `isThisWeekendLocal`, and `isThisMonthLocal` normalize to local midnight to handle weekend rollovers and month-end/year-end boundaries cleanly.
+- **Zero-Mismatch Client Date (`src/app/dashboard/helpers/useClientLocalDate.ts`)**: Uses `useSyncExternalStore` so SSR and initial hydration match `serverNowIso`, then updates cleanly to the user's browser calendar day without `useEffect` cascading renders.
 - **Strict `AND` Filtering (`FilterBar.tsx`, `DashboardInteractiveView.tsx`)**: Combines header search, category pills (with Framer Motion `layoutId` active pill), native `<select>` date filter, INR max-price slider (automatically disabled when `Free events only` is checked), and chronological sort (`daysFromToday` → `startTime` → `title`). Zero matches display `EmptyState.tsx` with a custom sleepy-owl SVG.
 
 ### 4. Resilient Bookmarks & Accessible Modal Drawer
-- **`createSavedEventsStore` & `useSavedEvents` (`saved-events.helper.ts`, `use-saved-events.ts`)**: Uses `useSyncExternalStore` with an injectable storage adapter. Handles corrupt/non-array JSON, deduplicates and prunes unknown IDs on hydration, syncs across tabs via `storage` events, and keeps bookmarks working in-memory with a polite `storageWarning` banner if `localStorage` is blocked or throws `QuotaExceededError`.
+- **`createSavedEventsStore` & `useSavedEvents` (`savedEventsHelper.ts`, `useSavedEvents.ts`)**: Uses `useSyncExternalStore` with an injectable storage adapter. Handles corrupt/non-array JSON, deduplicates and prunes unknown IDs on hydration, syncs across tabs via `storage` events, and keeps bookmarks working in-memory with a polite `storageWarning` banner if `localStorage` is blocked or throws `QuotaExceededError`.
 - **`SavedEventsDrawer.tsx`**: Full-width on mobile and `420px` above `640px` (`sm:w-[420px]`), using `role="dialog"`, `aria-modal="true"`, `Tab`/`Shift+Tab` focus trapping, `Escape` & backdrop dismissal, body scroll lock, and focus restoration back to the opener button on close.
 
 ### 5. Animations, Fine-Pointer Tilt & Accessibility
