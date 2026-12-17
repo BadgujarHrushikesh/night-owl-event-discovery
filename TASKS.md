@@ -20,7 +20,7 @@ Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 
 | # | Subtask | Scope & Deliverables | Verification | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| **01** | **Setup, Fonts & Theme Tokens** | Install `framer-motion` & `vitest`; configure `Space Grotesk`, `Plus Jakarta Sans`, `Geist Mono` in `src/app/layout.tsx`; add dark-first (`#12102e`, `#1d1b45`, `#8b7cf6`, `#c9c1ff`, `#ffbe3d`) + accessible light theme tokens in `src/app/globals.css` with zero-flash theme init; align `AGENTS.md` & `SKILL.md` with confirmed architecture. | `npx tsc --noEmit`, `npm run lint`, `npm run build` | `[ ]` |
+| **01** | **Setup, Fonts & Theme Tokens** | Install `framer-motion` & `vitest`; configure `Space Grotesk`, `Plus Jakarta Sans`, `Geist Mono` in `src/app/layout.tsx`; add dark-first (`#12102e`, `#1d1b45`, `#8b7cf6`, `#c9c1ff`, `#ffbe3d`) + accessible light theme tokens in `src/app/globals.css` with zero-flash theme init; align `AGENTS.md` & `SKILL.md` with confirmed architecture. | `npx tsc --noEmit`, `npm run lint`, `npm run build` | `[x]` |
 | **02** | **Constants, Helpers & Common Fetch Service** | Create `src/common/constants/index.ts`, `src/modules/config/index.ts`, `src/app/dashboard/constants/index.ts` (zero magic strings); add shared helpers in `src/common/helpers/`; build extendable `src/common/services/fetch.service.ts` with configurable ~2.2s simulated API delay. | `npx tsc --noEmit`, `npm run lint`, `npm run build` | `[ ]` |
 | **03** | **Domain Interfaces, DTOs, Mappers & Validator** | Define `interface`-first client models & future-proof server response DTOs in `src/modules/domain/interfaces/`; create DTO-to-client mappers in `src/modules/domain/mappers/`; implement runtime JSON validator and pure filter/date/sort domain rules in `src/modules/domain/validators/`. | `npx tsc --noEmit`, `npm run lint`, `npm run build` | `[ ]` |
 | **04** | **Mumbai Dataset & 16+ Local Images** | Create `public/data/events.json` with 16+ Mumbai events (`daysFromToday`, `today`, `weekend`, `this month`, `next month`, `free` (`0`), and a very long title); generate 16 original `16:10` local event images in `public/images/events/`. | Schema validation check + `npm run build` | `[ ]` |
@@ -37,4 +37,4 @@ Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 
 ## Progress Log
 
-- _Pending Subtask 01 start._
+- **Subtask 01 (`[x]`)**: Installed `framer-motion` (`^15.0.3`), `vitest` (`^5.1.2`), and `@types/node` (`^24.19.5`); configured `Space Grotesk`, `Plus Jakarta Sans`, and `Geist Mono` + zero-flash `data-theme` inline script in `src/app/layout.tsx`; defined dark-first + accessible light CSS tokens in `src/app/globals.css`; aligned `AGENTS.md` and `.agents/skills/feature-implementation/SKILL.md`; set `experimental.turbopackPluginRuntimeStrategy: "forceWorkerThreads"` in `next.config.ts` so Turbopack PostCSS/Tailwind builds cleanly on Windows/Node 24. Verified `tsc`, `lint`, and `build`.

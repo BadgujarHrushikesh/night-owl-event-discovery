@@ -21,14 +21,17 @@ Follow this procedure before and during code changes in `night-owl-event-discove
 ## 2. Design Before Coding
 
 - Decide which parts stay Server Components and where minimal `"use client"` boundaries belong.
-- Define domain types and shared utilities under `src/` (using `@/*` imports) to prevent duplicated logic across pages or components.
-- Check `src/app/globals.css` (`@theme inline`) for existing CSS tokens and font variables (`--font-geist-sans`, `--font-geist-mono`) before adding new styles.
+- Keep data/API logic inside `src/modules/` (`config/` → `domain/` → `data/{services,repositories,actions}`) and map server DTOs to client interfaces before passing data to UI.
+- Place reusable UI primitives and shared utilities in `src/common/`, and dashboard-specific smart components, helpers, and `constants/index.ts` under `src/app/dashboard/`.
+- Avoid magic strings—define strings, keys, and options in `constants/index.ts` or `src/modules/config/index.ts`.
+- Check `src/app/globals.css` (`@theme inline`) for existing CSS tokens and font variables (`--font-space-grotesk`, `--font-plus-jakarta-sans`, `--font-geist-mono`) before adding new styles.
 
 ## 3. Implement
 
-- Write strictly typed TypeScript (no `any`), small focused functions, and semantic, accessible JSX.
+- Write strictly typed TypeScript (`interface`-first models, explicit props/returns, zero `any`), small UI-extensible components, and semantic, accessible JSX.
+- Add concise JSDoc and comments for non-obvious behavior, edge-case guards, and architecture boundaries.
 - Wrap dynamic or uncached async boundaries appropriately so static shells and `cacheComponents` builds succeed.
-- Keep edits scoped to the requested change and preserve existing comments/managed blocks.
+- Keep edits scoped to the requested change, update `TASKS.md` when a subtask completes, and preserve existing comments/managed blocks.
 - **Git safety**: Never run `git commit` or `git push` on your own. Always ask for explicit **Yes / No** confirmation from the user before every commit and every push.
 
 ## 4. Verify

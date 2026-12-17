@@ -9,25 +9,30 @@ These instructions apply across `night-owl-event-discovery` before writing or mo
 - **Styling**: Tailwind CSS v4 (`4.3.3`) configured via `@tailwindcss/turbopack` in `next.config.ts` and `@import "tailwindcss"` / `@theme inline` in `src/app/globals.css`
 - **Linting**: ESLint (`eslint-config-next/core-web-vitals` + `eslint-config-next/typescript`) in `eslint.config.mjs`
 - **Key Next.js config (`next.config.ts`)**: `cacheComponents: true` and `partialPrefetching: true` are enabled.
-- **Source root**: `src/app/` (keep reusable components, lib/data helpers, and types organized under `src/`).
+- **Folder Architecture**:
+  - `src/app/` — App Router pages (`src/app/page.tsx`, `src/app/dashboard/page.tsx`, `loading.tsx`), with dashboard-specific smart components in `src/app/dashboard/components/`, helpers in `src/app/dashboard/helpers/`, and constants in `src/app/dashboard/constants/index.ts`.
+  - `src/common/` — Reusable UI primitives (`components/`), shared helpers (`helpers/`), shared constants (`constants/index.ts`), and extendable HTTP/fetch utility (`services/fetch.service.ts`).
+  - `src/modules/` — Data/domain layer strictly separated from UI: `config/index.ts`, `domain/{interfaces,mappers,validators}`, and `data/{services,repositories,actions}` following `Server Action -> Repository -> Service`.
 
 ## General Engineering Standards
 
 1. **Read before writing**: Inspect target files and check `node_modules/next/dist/docs/` before implementing Next.js APIs, caching, routing, or metadata—Next.js 16 behaviors (especially `cacheComponents` and `partialPrefetching`) differ from older versions.
 2. **Server Components by default**: Keep pages, layouts, and data-fetching components as React Server Components. Add `"use client"` only on interactive leaf components that need browser APIs, event handlers, or React state/effects.
-3. **TypeScript strictness**: Keep `strict` type safety intact. Avoid `any`; use Next.js typed route helpers (such as `LayoutProps<"/">` as used in `src/app/layout.tsx`) and explicit domain interfaces/types.
-4. **Clean, modular code**:
-   - Keep functions and components small, single-purpose, and shallowly nested; use early returns.
-   - Do not duplicate business logic, filtering, or formatting—extract shared helpers under `src/`.
+3. **TypeScript strictness & `interface`-first models**: Keep `strict` type safety intact across every file. Avoid `any`; prefer `interface` for domain models, server DTOs, and component props (use `type` only for unions or utility types). Map server DTOs through `src/modules/domain/mappers/` so only required client fields reach UI components.
+4. **No magic strings & modular UI-extensible code**:
+   - Centralize labels, routes, storage keys, category keys, and config values in `constants/index.ts` or `src/modules/config/index.ts`.
+   - Keep functions and components small, single-purpose, UI-extensible, and shallowly nested; use early returns.
+   - Do not duplicate business logic, filtering, or formatting—extract shared helpers under `src/common/helpers/` or `src/app/dashboard/helpers/`.
    - Handle variants uniformly with data maps/tables rather than sprawling `if`/`else` chains.
-   - Give non-obvious helpers/types concise docstrings or comments explaining *why*, not *what*.
+   - Give non-obvious helpers, mappers, edge-case guards, and interfaces concise JSDoc or comments explaining *why*, not *what*.
 5. **Styling & UI**:
    - Use Tailwind CSS v4 utility classes and CSS custom properties defined in `@theme inline` (`src/app/globals.css`).
-   - Use `next/font/google` (`--font-geist-sans`, `--font-geist-mono`) and `next/image` for fonts and images.
+   - Use `next/font/google` (`--font-space-grotesk`, `--font-plus-jakarta-sans`, `--font-geist-mono`) and `next/image` for fonts and images.
    - Use semantic HTML, keyboard-accessible interactive controls, and responsive layouts.
-6. **Workspace hygiene**:
+6. **Workspace hygiene & Task tracking**:
    - Do not edit or remove the Next.js-managed `<!-- BEGIN:nextjs-agent-* -->` blocks below.
    - Do not add unused dependencies or leave dead code/files behind.
+   - Update `TASKS.md` status and progress log as each subtask finishes.
    - **Git commit & push approval**: Never run `git commit` or `git push` unless the user explicitly asks or answers **Yes** to a direct confirmation prompt for that specific commit or push.
 
 ## Verification

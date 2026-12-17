@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/**
+ * Theme design tokens for Night Owl Event Discovery.
+ * Dark-first palette per project spec, paired with an accessible WCAG AA light theme.
+ * Tokens are swapped via the `data-theme` attribute on `<html>` before first paint.
+ */
+:root,
+[data-theme="dark"] {
+  --background: #12102e;
+  --surface: #1d1b45;
+  --surface-elevated: #272459;
+  --surface-glass: rgba(29, 27, 69, 0.8);
+  --foreground: #f6f4ff;
+  --muted: #c9c1ff;
+  --subtle: #9e96d8;
+  --accent: #8b7cf6;
+  --accent-hover: #9f92fa;
+  --accent-ink: #12102e;
+  --accent-strong: #6756e8;
+  --accent-strong-ink: #ffffff;
+  --lavender: #c9c1ff;
+  --amber: #ffbe3d;
+  --amber-ink: #12102e;
+  --amber-text: #ffbe3d;
+  --danger: #fb7185;
+  --success: #34d399;
+  --border: rgba(201, 193, 255, 0.16);
+  --border-strong: rgba(201, 193, 255, 0.34);
+  --focus-ring: #ffbe3d;
+  --shadow-card: 0 18px 40px -22px rgba(5, 4, 18, 0.85);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --background: #f5f4fc;
+  --surface: #ffffff;
+  --surface-elevated: #ece9fb;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --foreground: #12102e;
+  --muted: #494374;
+  --subtle: #5f598d;
+  --accent: #5b48e0;
+  --accent-hover: #4936cf;
+  --accent-ink: #ffffff;
+  --accent-strong: #5b48e0;
+  --accent-strong-ink: #ffffff;
+  --lavender: #4b3bc4;
+  --amber: #ffbe3d;
+  --amber-ink: #12102e;
+  --amber-text: #925200;
+  --danger: #be123c;
+  --success: #047857;
+  --border: rgba(18, 16, 46, 0.13);
+  --border-strong: rgba(18, 16, 46, 0.28);
+  --focus-ring: #5b48e0;
+  --shadow-card: 0 14px 32px -18px rgba(18, 16, 46, 0.18);
+  color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-glass: var(--surface-glass);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-strong-ink: var(--accent-strong-ink);
+  --color-lavender: var(--lavender);
+  --color-amber: var(--amber);
+  --color-amber-ink: var(--amber-ink);
+  --color-amber-text: var(--amber-text);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-focus-ring: var(--focus-ring);
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+/* High-visibility keyboard focus indicator across both themes */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
