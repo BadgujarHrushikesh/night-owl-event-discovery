@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Moonlight Sufi fusion and tabla electronica concert in a Juhu rooftop conservatory">
+  <defs>
+    <linearGradient id="bg15" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d0b24" />
+      <stop offset="65%" stop-color="#1d1b45" />
+      <stop offset="100%" stop-color="#28215c" />
+    </linearGradient>
+    <radialGradient id="moon15" cx="76%" cy="22%" r="36%">
+      <stop offset="0%" stop-color="#ffbe3d" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#12102e" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg15)" />
+  <rect width="800" height="500" fill="url(#moon15)" />
+  <!-- Glass conservatory arches -->
+  <path d="M40 500V180c0-88 72-155 160-155s160 67 160 155v320M440 500V180c0-88 72-155 160-155s160 67 160 155v320" fill="none" stroke="#8b7cf6" stroke-opacity="0.35" stroke-width="3" />
+  <!-- Full crescent moon & stars -->
+  <circle cx="608" cy="112" r="36" fill="#ffbe3d" opacity="0.92" />
+  <circle cx="155" cy="84" r="2.5" fill="#c9c1ff" />
+  <circle cx="242" cy="134" r="2" fill="#c9c1ff" />
+  <circle cx="485" cy="96" r="2.5" fill="#c9c1ff" />
+  <!-- Stage & glowing soundwaves -->
+  <ellipse cx="400" cy="405" rx="285" ry="52" fill="#17143b" stroke="#ffbe3d" stroke-opacity="0.4" stroke-width="2.5" />
+  <path d="M180 295q55-48 110 0t110 0 110 0 110 0" fill="none" stroke="#8b7cf6" stroke-width="3" opacity="0.65" />
+  <path d="M210 315q48-36 95 0t95 0 95 0 95 0" fill="none" stroke="#ffbe3d" stroke-width="2.5" opacity="0.7" />
+  <!-- Tabla pair -->
+  <ellipse cx="330" cy="390" rx="34" ry="26" fill="#8b7cf6" />
+  <ellipse cx="330" cy="372" rx="28" ry="11" fill="#f5f3ff" />
+  <ellipse cx="330" cy="372" rx="11" ry="5" fill="#12102e" />
+  <ellipse cx="395" cy="395" rx="26" ry="22" fill="#ffbe3d" />
+  <ellipse cx="395" cy="379" rx="21" ry="9" fill="#f5f3ff" />
+  <ellipse cx="395" cy="379" rx="8" ry="4" fill="#12102e" />
+  <!-- Sitar silhouette -->
+  <circle cx="492" cy="382" r="28" fill="#2c2666" stroke="#ffbe3d" stroke-width="2.5" />
+  <line x1="498" y1="360" x2="548" y2="232" stroke="#c9c1ff" stroke-width="7" stroke-linecap="round" />
+  <circle cx="548" cy="232" r="7" fill="#ffbe3d" />
+</svg>

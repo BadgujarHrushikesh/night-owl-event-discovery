@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Silent-headphone sci-fi midnight screening beside Powai Lake">
+  <defs>
+    <linearGradient id="sky16" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d0b24" />
+      <stop offset="60%" stop-color="#1d1b45" />
+      <stop offset="100%" stop-color="#12102e" />
+    </linearGradient>
+    <linearGradient id="lake16" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#191642" />
+      <stop offset="100%" stop-color="#0d0b24" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="320" fill="url(#sky16)" />
+  <rect y="320" width="800" height="180" fill="url(#lake16)" />
+  <!-- Stars & distant Powai hills -->
+  <circle cx="110" cy="68" r="2.5" fill="#c9c1ff" />
+  <circle cx="220" cy="48" r="2" fill="#c9c1ff" />
+  <circle cx="640" cy="72" r="2.5" fill="#ffbe3d" />
+  <circle cx="715" cy="112" r="2" fill="#c9c1ff" />
+  <path d="M0 320l95-42 115 25 140-48 160 40 120-32 170 57z" fill="#17143b" />
+  <!-- Glowing outdoor sci-fi cinema screen -->
+  <rect x="235" y="92" width="330" height="186" rx="10" fill="#231f57" stroke="#8b7cf6" stroke-width="4" />
+  <circle cx="400" cy="184" r="56" fill="#8b7cf6" opacity="0.35" />
+  <circle cx="400" cy="184" r="32" fill="#ffbe3d" opacity="0.88" />
+  <ellipse cx="400" cy="184" rx="88" ry="20" fill="none" stroke="#c9c1ff" stroke-width="3" transform="rotate(-14 400 184)" />
+  <!-- Screen reflection on Powai lake -->
+  <rect x="260" y="332" width="280" height="65" rx="32" fill="#8b7cf6" opacity="0.16" />
+  <rect x="330" y="346" width="140" height="24" rx="12" fill="#ffbe3d" opacity="0.2" />
+  <!-- Beanbags & glowing violet headphones -->
+  <ellipse cx="245" cy="435" rx="64" ry="30" fill="#2b2663" stroke="#8b7cf6" stroke-width="2" />
+  <circle cx="245" cy="396" r="18" fill="#12102e" />
+  <path d="M226 396a19 19 0 0 1 38 0" fill="none" stroke="#8b7cf6" stroke-width="4" />
+  <circle cx="226" cy="398" r="5" fill="#c9c1ff" />
+  <circle cx="264" cy="398" r="5" fill="#c9c1ff" />
+  <ellipse cx="400" cy="442" rx="68" ry="32" fill="#2b2663" stroke="#ffbe3d" stroke-width="2" />
+  <circle cx="400" cy="402" r="19" fill="#12102e" />
+  <path d="M380 402a20 20 0 0 1 40 0" fill="none" stroke="#ffbe3d" stroke-width="4" />
+  <ellipse cx="555" cy="435" rx="64" ry="30" fill="#2b2663" stroke="#8b7cf6" stroke-width="2" />
+  <circle cx="555" cy="396" r="18" fill="#12102e" />
+  <path d="M536 396a19 19 0 0 1 38 0" fill="none" stroke="#8b7cf6" stroke-width="4" />
+</svg>

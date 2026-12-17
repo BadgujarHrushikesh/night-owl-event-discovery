@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Night Owl event artwork placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12102e" />
+      <stop offset="60%" stop-color="#1d1b45" />
+      <stop offset="100%" stop-color="#2e2969" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#8b7cf6" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#12102e" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  <rect width="800" height="500" fill="url(#glow)" />
+  <circle cx="620" cy="105" r="34" fill="#ffbe3d" opacity="0.88" />
+  <circle cx="634" cy="96" r="30" fill="#1d1b45" />
+  <g fill="#c9c1ff" opacity="0.55">
+    <circle cx="150" cy="95" r="2.5" />
+    <circle cx="240" cy="65" r="2" />
+    <circle cx="340" cy="110" r="2.5" />
+    <circle cx="480" cy="70" r="2" />
+    <circle cx="690" cy="175" r="2.5" />
+  </g>
+  <g transform="translate(400 245)">
+    <ellipse cx="0" cy="18" rx="46" ry="54" fill="#8b7cf6" opacity="0.22" />
+    <path d="M-36-22c0-20 16-34 36-34s36 14 36 34v32c0 22-16 38-36 38s-36-16-36-38V-22z" fill="#2a2661" stroke="#c9c1ff" stroke-width="2.5" />
+    <path d="M-30-42l-10-16 20 8M30-42l10-16-20 8" fill="#2a2661" stroke="#c9c1ff" stroke-width="2.5" stroke-linejoin="round" />
+    <circle cx="-14" cy="-16" r="10" fill="#12102e" stroke="#ffbe3d" stroke-width="2.5" />
+    <circle cx="14" cy="-16" r="10" fill="#12102e" stroke="#ffbe3d" stroke-width="2.5" />
+    <circle cx="-14" cy="-16" r="3.5" fill="#ffbe3d" />
+    <circle cx="14" cy="-16" r="3.5" fill="#ffbe3d" />
+    <path d="M-5-2l5 8 5-8z" fill="#ffbe3d" />
+  </g>
+  <path d="M0 420h110v-52h65v52h55v-82h70v82h90v-44h60v44h80v-70h68v70h110v80H0z" fill="#12102e" opacity="0.82" />
+</svg>

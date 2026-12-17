@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Cozy velvet-curtained storytelling lounge in Andheri West at night">
+  <defs>
+    <linearGradient id="bg13" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12102e" />
+      <stop offset="55%" stop-color="#1d1b45" />
+      <stop offset="100%" stop-color="#291d4f" />
+    </linearGradient>
+    <radialGradient id="lamp13" cx="50%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#ffbe3d" stop-opacity="0.48" />
+      <stop offset="45%" stop-color="#8b7cf6" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#12102e" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg13)" />
+  <!-- Velvet curtains -->
+  <path d="M0 0h165c-15 160-8 320-35 500H0z" fill="#2c1b4d" />
+  <path d="M635 0h165v500H670c-25-180-18-340-35-500z" fill="#2c1b4d" />
+  <path d="M65 0c-10 160 12 320-12 500M120 0c-8 160 8 320-10 500M680 0c8 160-12 320 12 500M735 0c10 160-10 320 8 500" stroke="#462b77" stroke-width="4" fill="none" opacity="0.65" />
+  <!-- Warm spotlight -->
+  <rect width="800" height="500" fill="url(#lamp13)" />
+  <polygon points="365,0 435,0 560,465 240,465" fill="#ffbe3d" opacity="0.09" />
+  <!-- Stage floor -->
+  <ellipse cx="400" cy="435" rx="260" ry="38" fill="#171439" stroke="#8b7cf6" stroke-opacity="0.35" stroke-width="2" />
+  <!-- Stool & mic -->
+  <rect x="396" y="155" width="8" height="260" rx="4" fill="#c9c1ff" />
+  <ellipse cx="400" cy="422" rx="34" ry="8" fill="#8b7cf6" opacity="0.6" />
+  <rect x="387" y="128" width="26" height="36" rx="13" fill="#ffbe3d" />
+  <line x1="387" y1="146" x2="413" y2="146" stroke="#12102e" stroke-width="2.5" />
+  <!-- Stool -->
+  <ellipse cx="475" cy="318" rx="34" ry="9" fill="#372d6e" stroke="#c9c1ff" stroke-width="2" />
+  <line x1="452" y1="324" x2="442" y2="426" stroke="#9e96d8" stroke-width="4" stroke-linecap="round" />
+  <line x1="498" y1="324" x2="508" y2="426" stroke="#9e96d8" stroke-width="4" stroke-linecap="round" />
+  <line x1="448" y1="382" x2="502" y2="382" stroke="#8b7cf6" stroke-width="3" />
+  <!-- Warm table lamp -->
+  <ellipse cx="260" cy="410" rx="42" ry="10" fill="#231f52" />
+  <rect x="256" y="340" width="8" height="70" fill="#c9c1ff" opacity="0.8" />
+  <polygon points="236,340 284,340 274,308 246,308" fill="#ffbe3d" />
+</svg>
