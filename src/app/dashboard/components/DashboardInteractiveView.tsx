@@ -5,6 +5,7 @@ import { DASHBOARD_FILTER_COPY } from "@/app/dashboard/constants";
 import {
   DEFAULT_EVENT_FILTERS,
   useClientLocalDate,
+  useSavedEvents,
 } from "@/app/dashboard/helpers";
 import type {
   CategoryFilterValue,
@@ -17,6 +18,7 @@ import { useDashboardUI } from "./DashboardUIContext";
 import { EmptyState } from "./EmptyState";
 import { EventGrid } from "./EventGrid";
 import { FilterBar } from "./FilterBar";
+import { SavedEventsDrawer } from "./SavedEventsDrawer";
 
 export interface DashboardInteractiveViewProps {
   initialEvents: ReadonlyArray<EventClientModel>;
@@ -25,16 +27,30 @@ export interface DashboardInteractiveViewProps {
 
 /**
  * Client coordinator for the streamed dashboard feed.
- * Combines Header search with FilterBar controls using AND semantics and renders
- * the custom sleepy-owl EmptyState when zero events match.
+ * Integrates FilterBar, persistent cross-tab `useSavedEvents`, EmptyState, and SavedEventsDrawer.
  */
 export function DashboardInteractiveView({
   initialEvents,
   serverNowIso,
 }: DashboardInteractiveViewProps) {
-  const { searchQuery, setSearchQuery, setSavedCount } = useDashboardUI();
+  const {
+    searchQuery,
+    setSearchQuery,
+    setSavedCount,
+    isSavedDrawerOpen,
+    closeSavedDrawer,
+  } = useDashboardUI();
   const referenceDate = useClientLocalDate(serverNowIso);
-  const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
+  const {
+    savedIds,
+    savedEvents,
+    savedCount,
+    storageWarning,
+    toggleSave,
+    removeSaved,
+    clearSaved,
+  } = useSavedEvents(initialEvents);
+
   const [category, setCategory] = useState<CategoryFilterValue>(
     DEFAULT_EVENT_FILTERS.category
   );
@@ -45,20 +61,8 @@ export function DashboardInteractiveView({
   const [freeOnly, setFreeOnly] = useState<boolean>(DEFAULT_EVENT_FILTERS.freeOnly);
 
   useEffect(() => {
-    setSavedCount(savedIds.size);
-  }, [savedIds, setSavedCount]);
-
-  const handleToggleSave = (eventId: string): void => {
-    setSavedIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(eventId)) {
-        next.delete(eventId);
-      } else {
-        next.add(eventId);
-      }
-      return next;
-    });
-  };
+    setSavedCount(savedCount);
+  }, [savedCount, setSavedCount]);
 
   const handleClearAllFilters = (): void => {
     setSearchQuery(DEFAULT_EVENT_FILTERS.search);
@@ -128,10 +132,20 @@ export function DashboardInteractiveView({
         <EventGrid
           events={visibleEvents}
           savedIds={savedIds}
-          onToggleSave={handleToggleSave}
+          onToggleSave={toggleSave}
           referenceDate={referenceDate}
         />
       )}
+
+      <SavedEventsDrawer
+        isOpen={isSavedDrawerOpen}
+        onClose={closeSavedDrawer}
+        savedEvents={savedEvents}
+        onRemoveSaved={removeSaved}
+        onClearSaved={clearSaved}
+        storageWarning={storageWarning}
+        referenceDate={referenceDate}
+      />
     </div>
   );
 }

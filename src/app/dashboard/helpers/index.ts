@@ -9,4 +9,17 @@ export {
   DEFAULT_EVENT_FILTERS,
   hasActiveFilters,
 } from "./filter-state.helper";
+export {
+  createSavedEventsStore,
+  parseSavedEventIds,
+  reconcileSavedEventIds,
+  sharedSavedEventsStore,
+  type SavedEventsSnapshot,
+  type SavedEventsStorageAdapter,
+  type SavedEventsStore,
+} from "./saved-events.helper";
 export { useClientLocalDate } from "./use-client-local-date";
+export {
+  useSavedEvents,
+  type UseSavedEventsResult,
+} from "./use-saved-events";
