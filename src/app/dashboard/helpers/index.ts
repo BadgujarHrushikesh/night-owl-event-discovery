@@ -19,6 +19,7 @@ export {
   type SavedEventsStore,
 } from "./saved-events.helper";
 export { useClientLocalDate } from "./use-client-local-date";
+export { useIsFinePointer } from "./use-is-fine-pointer";
 export {
   useSavedEvents,
   type UseSavedEventsResult,

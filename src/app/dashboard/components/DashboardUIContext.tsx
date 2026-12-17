@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { MotionConfig } from "framer-motion";
 import { DASHBOARD_HEADER_COPY } from "@/app/dashboard/constants";
 import { Footer, Header } from "@/common/components";
 import { LANDMARK_IDS } from "@/common/constants";
@@ -40,19 +41,21 @@ export function DashboardUIProvider({ children }: DashboardUIProviderProps) {
   const closeSavedDrawer = useCallback(() => setIsSavedDrawerOpen(false), []);
 
   return (
-    <DashboardUIContext.Provider
-      value={{
-        searchQuery,
-        setSearchQuery,
-        isSavedDrawerOpen,
-        openSavedDrawer,
-        closeSavedDrawer,
-        savedCount,
-        setSavedCount,
-      }}
-    >
-      {children}
-    </DashboardUIContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <DashboardUIContext.Provider
+        value={{
+          searchQuery,
+          setSearchQuery,
+          isSavedDrawerOpen,
+          openSavedDrawer,
+          closeSavedDrawer,
+          savedCount,
+          setSavedCount,
+        }}
+      >
+        {children}
+      </DashboardUIContext.Provider>
+    </MotionConfig>
   );
 }
 

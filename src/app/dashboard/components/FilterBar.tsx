@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   CATEGORY_LABELS,
   DASHBOARD_FILTER_COPY,
@@ -42,8 +43,8 @@ const DATE_DROPDOWN_OPTIONS: ReadonlyArray<DropdownOption> =
   }));
 
 /**
- * Accessible multi-criteria filter toolbar combining category pills, date range `<select>`,
- * max INR price slider (disabled when free-only is active), free-events toggle, and reset action.
+ * Accessible multi-criteria filter toolbar with an animated active-category pill,
+ * labelled native date `<select>`, INR max-price slider, free-events toggle, and reset action.
  */
 export function FilterBar({
   filters,
@@ -56,6 +57,7 @@ export function FilterBar({
   const priceSliderId = useId();
   const freeToggleId = useId();
   const priceHintId = useId();
+  const prefersReducedMotion = useReducedMotion();
 
   const activeCount = countActiveFilters(filters);
 
@@ -65,7 +67,7 @@ export function FilterBar({
       className="rounded-2xl border border-border bg-surface/90 p-4 shadow-sm sm:p-5"
     >
       <div className="flex flex-col gap-5">
-        {/* Category pill selector */}
+        {/* Category pill selector with animated layoutId indicator */}
         <div className="space-y-2">
           <span className="block text-xs font-semibold uppercase tracking-wider text-muted">
             {DASHBOARD_FILTER_COPY.CATEGORY_LABEL}
@@ -85,13 +87,21 @@ export function FilterBar({
                   aria-pressed={isSelected}
                   onClick={() => onCategoryChange(cat)}
                   className={cn(
-                    "min-h-11 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer sm:text-sm",
+                    "relative min-h-11 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer sm:text-sm",
                     isSelected
-                      ? "border-accent bg-accent-strong text-accent-strong-ink shadow-sm"
+                      ? "border-accent text-accent-strong-ink"
                       : "border-border-strong bg-surface-elevated/70 text-muted hover:border-accent hover:text-foreground"
                   )}
                 >
-                  {label}
+                  {isSelected ? (
+                    <motion.span
+                      layoutId={prefersReducedMotion ? undefined : "active-category-pill"}
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-[11px] bg-accent-strong shadow-sm"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{label}</span>
                 </button>
               );
             })}

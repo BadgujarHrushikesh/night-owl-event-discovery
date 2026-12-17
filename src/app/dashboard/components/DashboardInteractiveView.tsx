@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { DASHBOARD_FILTER_COPY } from "@/app/dashboard/constants";
 import {
   DEFAULT_EVENT_FILTERS,
@@ -40,6 +41,7 @@ export function DashboardInteractiveView({
     isSavedDrawerOpen,
     closeSavedDrawer,
   } = useDashboardUI();
+  const prefersReducedMotion = useReducedMotion();
   const referenceDate = useClientLocalDate(serverNowIso);
   const {
     savedIds,
@@ -95,7 +97,13 @@ export function DashboardInteractiveView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
+        className="flex flex-wrap items-end justify-between gap-3"
+      >
         <div>
           <h2 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {DASHBOARD_FILTER_COPY.SECTION_HEADING}
@@ -115,7 +123,7 @@ export function DashboardInteractiveView({
           </span>{" "}
           {countWord} • {DASHBOARD_FILTER_COPY.SORTED_BY_LABEL}
         </p>
-      </div>
+      </motion.div>
 
       <FilterBar
         filters={filters}

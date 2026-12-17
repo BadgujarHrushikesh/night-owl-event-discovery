@@ -95,8 +95,15 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   transition:
-    background-color 250ms ease,
-    color 250ms ease;
+    background-color 280ms ease,
+    color 280ms ease;
+}
+
+/* Smooth theme transition across surfaces and borders without blocking transform animations */
+:where(header, footer, section, article, aside, input, select) {
+  transition-property: background-color, border-color, color;
+  transition-duration: 240ms;
+  transition-timing-function: ease;
 }
 
 /* High-visibility keyboard focus indicator across both themes */

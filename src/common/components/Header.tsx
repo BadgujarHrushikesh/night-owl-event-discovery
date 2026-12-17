@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   A11Y_LABELS,
   APP_META,
@@ -37,6 +38,7 @@ export function Header({
   className,
 }: HeaderProps) {
   const searchInputId = useId();
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <>
@@ -47,9 +49,12 @@ export function Header({
         {A11Y_LABELS.SKIP_TO_CONTENT}
       </a>
 
-      <header
+      <motion.header
+        initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
         className={cn(
-          "sticky top-0 z-40 border-b border-border bg-surface-glass backdrop-blur-md",
+          "sticky top-0 z-40 border-b border-border bg-surface-glass backdrop-blur-md transition-colors duration-300",
           className
         )}
       >
@@ -135,8 +140,8 @@ export function Header({
                   stroke="currentColor"
                   strokeWidth="2"
                   className={cn(
-                    "h-4 w-4",
-                    savedCount > 0 ? "text-amber" : "text-lavender"
+                    "h-4 w-4 transition-transform duration-200",
+                    savedCount > 0 ? "scale-110 text-amber" : "text-lavender"
                   )}
                 >
                   <path
@@ -148,13 +153,19 @@ export function Header({
               }
             >
               <span>{savedLabel}</span>
-              <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-accent-strong px-1.5 py-0.5 font-mono text-xs font-semibold text-accent-strong-ink">
+              <motion.span
+                key={savedCount}
+                initial={prefersReducedMotion ? false : { scale: 0.75 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 450, damping: 20 }}
+                className="inline-flex min-w-6 items-center justify-center rounded-full bg-accent-strong px-1.5 py-0.5 font-mono text-xs font-semibold text-accent-strong-ink"
+              >
                 {savedCount}
-              </span>
+              </motion.span>
             </Button>
           </div>
         </nav>
-      </header>
+      </motion.header>
     </>
   );
 }

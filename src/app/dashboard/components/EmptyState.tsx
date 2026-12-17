@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import { EMPTY_STATE_COPY } from "@/app/dashboard/constants";
 import { Button } from "@/common/components";
 
@@ -11,10 +12,15 @@ export interface EmptyStateProps {
  * Custom sleepy-owl SVG empty state displayed when filters return zero events.
  */
 export function EmptyState({ onClearFilters }: EmptyStateProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <div
+    <motion.div
       role="status"
       aria-live="polite"
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 12, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.28, ease: "easeOut" }}
       className="flex flex-col items-center justify-center rounded-3xl border border-border bg-surface/80 px-6 py-14 text-center"
     >
       <svg
@@ -111,6 +117,6 @@ export function EmptyState({ onClearFilters }: EmptyStateProps) {
           {EMPTY_STATE_COPY.ACTION_LABEL}
         </Button>
       </div>
-    </div>
+    </motion.div>
   );
 }

@@ -1,12 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { CATEGORY_LABELS, EVENT_CARD_COPY } from "@/app/dashboard/constants";
 import {
   CATEGORY_BADGE_CLASSES,
   formatEventSchedule,
   getRelativeDayBadge,
+  useIsFinePointer,
 } from "@/app/dashboard/helpers";
 import { cn, formatPriceInr } from "@/common/helpers";
 import { DATA_SOURCE_CONFIG } from "@/modules/config";
@@ -20,9 +28,11 @@ export interface EventCardProps {
   className?: string;
 }
 
+const MAX_TILT_DEGREES = 5;
+
 /**
  * Responsive event card with `16:10` image, broken-image fallback,
- * long-title resilience, INR pricing (`₹` / `Free`), and a 44×44px `aria-pressed` Save button.
+ * pointer-only 3D tilt, animated heart pop on save, and 44×44px accessible controls.
  */
 export function EventCard({
   event,
@@ -31,8 +41,27 @@ export function EventCard({
   referenceDate,
   className,
 }: EventCardProps) {
+  const cardRef = useRef<HTMLElement>(null);
   const [imgSrc, setImgSrc] = useState<string>(event.image);
   const [hasImageError, setHasImageError] = useState<boolean>(false);
+  const prefersReducedMotion = useReducedMotion();
+  const isFinePointer = useIsFinePointer();
+  const enableTilt = isFinePointer && !prefersReducedMotion;
+
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothX = useSpring(pointerX, { stiffness: 260, damping: 22 });
+  const smoothY = useSpring(pointerY, { stiffness: 260, damping: 22 });
+  const rotateY = useTransform(
+    smoothX,
+    [-0.5, 0.5],
+    [-MAX_TILT_DEGREES, MAX_TILT_DEGREES]
+  );
+  const rotateX = useTransform(
+    smoothY,
+    [-0.5, 0.5],
+    [MAX_TILT_DEGREES, -MAX_TILT_DEGREES]
+  );
 
   const schedule = formatEventSchedule(
     event.daysFromToday,
@@ -55,10 +84,43 @@ export function EventCard({
     }
   };
 
+  const handlePointerMove = (e: PointerEvent<HTMLElement>): void => {
+    if (!enableTilt || e.pointerType !== "mouse" || !cardRef.current) {
+      return;
+    }
+    const rect = cardRef.current.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) {
+      return;
+    }
+    const normX = (e.clientX - rect.left) / rect.width - 0.5;
+    const normY = (e.clientY - rect.top) / rect.height - 0.5;
+    pointerX.set(normX);
+    pointerY.set(normY);
+  };
+
+  const handlePointerLeave = (): void => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
   return (
-    <article
+    <motion.article
+      ref={cardRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={
+        enableTilt
+          ? {
+              transformPerspective: 900,
+              rotateX,
+              rotateY,
+            }
+          : undefined
+      }
+      whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+      transition={{ type: "spring", stiffness: 320, damping: 24 }}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-[var(--shadow-card)] transition-all duration-200 hover:border-border-strong hover:-translate-y-0.5",
+        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-[var(--shadow-card)] transition-colors duration-200 hover:border-border-strong",
         className
       )}
     >
@@ -95,21 +157,38 @@ export function EventCard({
           ) : null}
         </div>
 
-        {/* Top-right 44×44px accessible Save button */}
-        <button
+        {/* Top-right 44×44px accessible Save button with animated heart pop */}
+        <motion.button
           type="button"
           onClick={() => onToggleSave(event.id)}
+          whileTap={prefersReducedMotion ? undefined : { scale: 0.88 }}
           aria-pressed={isSaved}
           aria-label={saveButtonLabel}
           title={saveButtonLabel}
           className={cn(
-            "absolute right-2.5 top-2.5 flex h-11 w-11 items-center justify-center rounded-xl border backdrop-blur-md transition-all cursor-pointer active:scale-95",
+            "absolute right-2.5 top-2.5 flex h-11 w-11 items-center justify-center rounded-xl border backdrop-blur-md transition-colors cursor-pointer",
             isSaved
               ? "border-amber/70 bg-amber text-amber-ink shadow-md"
               : "border-white/20 bg-[#12102e]/75 text-white hover:border-amber/70 hover:text-amber"
           )}
         >
-          <svg
+          <motion.svg
+            key={isSaved ? "saved" : "unsaved"}
+            initial={
+              prefersReducedMotion
+                ? false
+                : isSaved
+                  ? { scale: 0.6 }
+                  : { scale: 0.9 }
+            }
+            animate={
+              prefersReducedMotion
+                ? undefined
+                : isSaved
+                  ? { scale: [1, 1.32, 0.94, 1] }
+                  : { scale: 1 }
+            }
+            transition={{ duration: 0.34, ease: "easeOut" }}
             aria-hidden="true"
             viewBox="0 0 24 24"
             fill={isSaved ? "currentColor" : "none"}
@@ -122,8 +201,8 @@ export function EventCard({
               strokeLinejoin="round"
               d="M12 20.5s-7-4.35-9.2-8.2A5.3 5.3 0 0 1 12 6.4a5.3 5.3 0 0 1 9.2 5.9C19 16.15 12 20.5 12 20.5Z"
             />
-          </svg>
-        </button>
+          </motion.svg>
+        </motion.button>
       </div>
 
       {/* Card body */}
@@ -195,6 +274,6 @@ export function EventCard({
           ))}
         </ul>
       </div>
-    </article>
+    </motion.article>
   );
 }

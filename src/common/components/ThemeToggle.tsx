@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { A11Y_LABELS, THEME_CONFIG } from "@/common/constants";
 import { cn, readStorageString, writeStorageString } from "@/common/helpers";
 import { Button } from "./Button";
@@ -29,10 +30,13 @@ function applyThemeToDocument(nextTheme: AppTheme): void {
 
 /**
  * Accessible dark/light theme toggle syncing `data-theme`, `localStorage`, and cross-tab events.
- * Uses CSS attribute selectors for the SVG icons so SSR never flashes or mismatches hydration.
+ * Uses CSS attribute selectors for the SVG icons so SSR never flashes or mismatches hydration,
+ * paired with a Framer Motion rotation transition when toggled.
  */
 export function ThemeToggle({ className }: ThemeToggleProps) {
   const [theme, setTheme] = useState<AppTheme>(THEME_CONFIG.DARK);
+  const [toggleCount, setToggleCount] = useState<number>(0);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const syncFromDom = (): void => {
@@ -62,6 +66,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     applyThemeToDocument(nextTheme);
     writeStorageString(THEME_CONFIG.STORAGE_KEY, nextTheme);
     setTheme(nextTheme);
+    setToggleCount((count) => count + 1);
   };
 
   const label =
@@ -77,35 +82,47 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       aria-label={label}
       aria-pressed={theme === THEME_CONFIG.LIGHT}
       title={label}
-      className={cn("relative shrink-0", className)}
+      className={cn("relative shrink-0 overflow-hidden", className)}
     >
-      {/* Sun icon shown in dark theme (clicking switches to light) */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="hidden h-5 w-5 text-amber [html[data-theme='dark']_&]:block"
+      <motion.span
+        key={toggleCount}
+        initial={
+          prefersReducedMotion || toggleCount === 0
+            ? false
+            : { rotate: -90, scale: 0.65, opacity: 0.4 }
+        }
+        animate={{ rotate: 0, scale: 1, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 360, damping: 22 }}
+        className="inline-flex items-center justify-center"
       >
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-      </svg>
-      {/* Moon icon shown in light theme (clicking switches to dark) */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="hidden h-5 w-5 text-accent [html[data-theme='light']_&]:block"
-      >
-        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-      </svg>
+        {/* Sun icon shown in dark theme (clicking switches to light) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="hidden h-5 w-5 text-amber [html[data-theme='dark']_&]:block"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        {/* Moon icon shown in light theme (clicking switches to dark) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="hidden h-5 w-5 text-accent [html[data-theme='light']_&]:block"
+        >
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </motion.span>
     </Button>
   );
 }
