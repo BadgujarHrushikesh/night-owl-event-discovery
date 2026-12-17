@@ -13,6 +13,7 @@ These instructions apply across `night-owl-event-discovery` before writing or mo
   - `src/app/` — App Router pages (`src/app/page.tsx`, `src/app/dashboard/page.tsx`, `loading.tsx`), with dashboard-specific smart components in `src/app/dashboard/components/`, helpers in `src/app/dashboard/helpers/`, and constants in `src/app/dashboard/constants/index.ts`.
   - `src/common/` — Reusable UI primitives (`components/`), shared helpers (`helpers/`), shared constants (`constants/index.ts`), and extendable HTTP/fetch utility (`services/fetch.service.ts`).
   - `src/modules/` — Data/domain layer strictly separated from UI: `config/index.ts`, `domain/{interfaces,mappers,validators}`, and `data/{services,repositories,actions}` following `Server Action -> Repository -> Service`.
+  - `tests/` — Top-level test suite organized by task folder (`tests/task-08/`, `tests/task-10/`, etc.), never nested inside `src/`.
 
 ## General Engineering Standards
 

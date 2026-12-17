@@ -106,13 +106,13 @@ const DEFAULT_FILTERS: EventFilterState = {
 
 describe("event-filter.rules (fixed-clock)", () => {
   it("matches today only for daysFromToday === 0", () => {
-    const wednesday = new Date(2026, 11, 16, 21, 0, 0); // Wed Dec 16, 2026
+    const wednesday = new Date(2026, 11, 16, 21, 0, 0);
     expect(matchesDateFilter(0, DATE_FILTER_KEYS.TODAY, wednesday)).toBe(true);
     expect(matchesDateFilter(1, DATE_FILTER_KEYS.TODAY, wednesday)).toBe(false);
   });
 
   it("resolves this weekend from a Wednesday (upcoming Saturday and Sunday)", () => {
-    const wednesday = new Date(2026, 11, 16, 18, 0, 0); // Wed Dec 16 -> Sat Dec 19 (+3), Sun Dec 20 (+4)
+    const wednesday = new Date(2026, 11, 16, 18, 0, 0);
     expect(matchesDateFilter(0, DATE_FILTER_KEYS.THIS_WEEKEND, wednesday)).toBe(false);
     expect(matchesDateFilter(2, DATE_FILTER_KEYS.THIS_WEEKEND, wednesday)).toBe(false);
     expect(matchesDateFilter(3, DATE_FILTER_KEYS.THIS_WEEKEND, wednesday)).toBe(true);
@@ -132,7 +132,6 @@ describe("event-filter.rules (fixed-clock)", () => {
   });
 
   it("handles month-end boundaries cleanly for this-weekend and this-month", () => {
-    // Friday Jan 30, 2026 -> Saturday Jan 31 (+1), Sunday Feb 1 (+2)
     const fridayJan30 = new Date(2026, 0, 30, 20, 0, 0);
     const satJan31 = resolveEventLocalDate(1, fridayJan30);
     const sunFeb1 = resolveEventLocalDate(2, fridayJan30);
@@ -140,7 +139,6 @@ describe("event-filter.rules (fixed-clock)", () => {
     expect(isThisWeekendLocal(satJan31, fridayJan30)).toBe(true);
     expect(isThisWeekendLocal(sunFeb1, fridayJan30)).toBe(true);
 
-    // Month-end: Dec 31, 2026 -> Dec 31 is in month, Jan 1 (+1) is NOT in this month
     const dec31 = new Date(2026, 11, 31, 23, 30, 0);
     expect(isThisMonthLocal(resolveEventLocalDate(0, dec31), dec31)).toBe(true);
     expect(isThisMonthLocal(resolveEventLocalDate(1, dec31), dec31)).toBe(false);
@@ -149,7 +147,6 @@ describe("event-filter.rules (fixed-clock)", () => {
   it("combines search, category, dateRange, maxPrice, and freeOnly with AND and sorts chronologically", () => {
     const wednesday = new Date(2026, 11, 16, 18, 0, 0);
 
-    // Chronological sort puts 19:30 before 21:00 on day 0
     const allSorted = filterAndSortEvents(SAMPLE_EVENTS, DEFAULT_FILTERS, wednesday);
     expect(allSorted.map((e) => e.id)).toEqual([
       "e-today-early-free",
@@ -160,7 +157,6 @@ describe("event-filter.rules (fixed-clock)", () => {
       "e-next-month",
     ]);
 
-    // AND combination: music + this-month + maxPrice 1000 excludes 1200 and next-month (Jan)
     const musicUnder1000 = filterAndSortEvents(
       SAMPLE_EVENTS,
       {
@@ -173,7 +169,6 @@ describe("event-filter.rules (fixed-clock)", () => {
     );
     expect(musicUnder1000.map((e) => e.id)).toEqual(["e-today-paid"]);
 
-    // freeOnly strictly requires price === 0 regardless of maxPrice
     const freeOnly = filterAndSortEvents(
       SAMPLE_EVENTS,
       {
@@ -185,7 +180,6 @@ describe("event-filter.rules (fixed-clock)", () => {
     );
     expect(freeOnly.map((e) => e.id)).toEqual(["e-today-early-free", "e-plus-1"]);
 
-    // Search + category AND check
     const bandraMusic = filterAndSortEvents(
       SAMPLE_EVENTS,
       {

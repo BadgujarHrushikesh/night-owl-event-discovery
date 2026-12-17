@@ -1,6 +1,6 @@
 # Implementation Task Tracker — Night Owl Event Discovery
 
-Tracks the 12 subtasks for building **Night Owl Event Discovery** before and during implementation.
+Tracks the 13 subtasks for building **Night Owl Event Discovery** before and during implementation.
 Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 
 > **Workflow rule**: Complete one subtask (or agreed batch), verify with `npx tsc --noEmit`, `npm run lint`, and `npm run build` (plus tests when present), update this file, and wait for user approval (`next`)—never `git commit` or `git push` without explicit **Yes / No** confirmation.
@@ -12,11 +12,12 @@ Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 - **UI & Routes**: `src/app/page.tsx` + `src/app/dashboard/` (`page.tsx`, `loading.tsx`, `components/`, `helpers/`, `constants/index.ts`)
 - **Reusable UI & Shared Utilities**: `src/common/` (`components/`, `helpers/`, `constants/index.ts`, `services/fetch.service.ts`)
 - **API / Data Layer**: `src/modules/` (`config/index.ts`, `domain/{interfaces,mappers,validators}`, `data/{services,repositories,actions}`)
+- **Tests**: Top-level `tests/` folder grouped by task name (`tests/task-08/`, `tests/task-10/`, etc.)
 - **Static Data & Assets**: `public/data/events.json` + `public/images/events/` (100% local JSON, Vercel/Netlify standalone)
 
 ---
 
-## Subtasks (1–12)
+## Subtasks (1–13)
 
 | # | Subtask | Scope & Deliverables | Verification | Status |
 | :---: | :--- | :--- | :--- | :---: |
@@ -28,10 +29,11 @@ Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 | **06** | **Common UI Primitives, Header & Hero** | Build reusable primitives in `src/common/components/` (`Button`, `Dropdown`, `Header`, `Footer`, animated SVG owl logo) and `HeroSection` (animated Mumbai night skyline + CTA) in `src/app/dashboard/components/` with skip link, landmarks, single `<h1>`, search input, theme toggle, and Saved trigger. | `npx tsc --noEmit`, `npm run lint`, `npm run build` | `[x]` |
 | **07** | **Event Cards & Responsive Grid** | Build `EventCard` & `EventGrid` (`1` col mobile, `2` tablet, `3–4` desktop) with `16:10` `next/image` + broken-image fallback, INR (`₹` / `Free`), Mumbai neighborhood/venue, tags, long-title resilience, and `44×44px` `aria-pressed` Save button. | `npx tsc --noEmit`, `npm run lint`, `npm run build` | `[x]` |
 | **08** | **Filters, Sorting, Empty State & Unit Tests** | Build `FilterBar` + dashboard helpers: search, category, date (`any`, `today`, `this weekend`, `this month`), max price, free-only toggle (disables price), AND logic, date sort, result count + `aria-live="polite"`, clear button, custom sleepy-owl SVG `EmptyState`, and `vitest` fixed-clock tests (weekend & month-end boundaries). | `npx vitest run`, `npx tsc --noEmit`, `npm run lint`, `npm run build` | `[x]` |
-| **09** | **`useSavedEvents` Hook & Saved Drawer** | Implement resilient `useSavedEvents` (handles blocked/full/invalid `localStorage`, unknown IDs, cross-tab `storage` sync) and accessible `SavedEventsDrawer` (full width mobile, `420px` above `640px`, focus trap, `Escape`, scroll lock, focus return, remove & empty message). | `npx vitest run`, `npx tsc --noEmit`, `npm run lint`, `npm run build` | `[ ]` |
-| **10** | **Framer Motion Animations & Reduced Motion** | Add page-load entrance, staggered cards, hover micro-interactions, heart pop, drawer transition, animated filter/reorder, theme transition, scroll-triggered parallax, and `(pointer: fine)` 3D card tilt—all respecting `prefers-reduced-motion`. | `npx tsc --noEmit`, `npm run lint`, `npm run build` | `[ ]` |
-| **11** | **Responsive, Accessibility & Edge-Case QA** | Verify `vitest`, `tsc`, `lint`, `build`; inspect widths `320`, `375`, `768`, `1024`, `1280`, `1920`, keyboard-only flow, 200% zoom, rapid clicks, JS-disabled SSR, and both dark & light themes. | All checks & manual/browser QA logged | `[ ]` |
-| **12** | **Docs, ER Diagram, Postman & Walkthrough Script** | Update `README.md` (setup, code/architecture walkthrough, AI use, Vercel deploy steps), add Mermaid ER diagram, static JSON data docs, Postman collection (`GET /data/events.json`), 3–5 min video script, and final assignment checklist table. | Final build + link/file verification | `[ ]` |
+| **09** | **Centralize Tests in Top-Level `tests/` Folder** | Move all unit tests into top-level `tests/` grouped by task name (`tests/task-08/`, etc.), update `vitest.config.mts` and `AGENTS.md`, and remove nested `src/**/__tests__/`. | `npx vitest run`, `npx tsc --noEmit`, `npm run lint` | `[x]` |
+| **10** | **`useSavedEvents` Hook & Saved Drawer** | Implement resilient `useSavedEvents` (handles blocked/full/invalid `localStorage`, unknown IDs, cross-tab `storage` sync) with tests in `tests/task-10/`, plus accessible `SavedEventsDrawer` (full width mobile, `420px` above `640px`, focus trap, `Escape`, scroll lock, focus return, remove & empty message). | `npx vitest run`, `npx tsc --noEmit`, `npm run lint`, `npm run build` | `[ ]` |
+| **11** | **Framer Motion Animations & Reduced Motion** | Add page-load entrance, staggered cards, hover micro-interactions, heart pop, drawer transition, animated filter/reorder, theme transition, scroll-triggered parallax, and `(pointer: fine)` 3D card tilt—all respecting `prefers-reduced-motion`. | `npx tsc --noEmit`, `npm run lint`, `npm run build` | `[ ]` |
+| **12** | **Responsive, Accessibility & Edge-Case QA** | Verify `vitest`, `tsc`, `lint`, `build`; inspect widths `320`, `375`, `768`, `1024`, `1280`, `1920`, keyboard-only flow, 200% zoom, rapid clicks, JS-disabled SSR, and both dark & light themes. | All checks & manual/browser QA logged | `[ ]` |
+| **13** | **Docs, ER Diagram, Postman & Walkthrough Script** | Update `README.md` (setup, code/architecture walkthrough, AI use, Vercel deploy steps), add Mermaid ER diagram, static JSON data docs, Postman collection (`GET /data/events.json`), 3–5 min video script, and final assignment checklist table. | Final build + link/file verification | `[ ]` |
 
 ---
 
@@ -45,3 +47,4 @@ Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 - **Subtask 06 (`[x]`)**: Built reusable primitives in `src/common/components/` (`Button`, `Dropdown`, `OwlLogo`, `ThemeToggle`, `Header`, `Footer`) with skip-link, landmarks, cross-tab theme sync, and reduced-motion SVG logo; built `DashboardUIContext`, `DashboardChrome`, and `HeroSection` (single `<h1>`, animated Mumbai night skyline + Sea Link SVG, explore/saved CTAs). Verified `tsc`, `lint`, and `build`.
 - **Subtask 07 (`[x]`)**: Added `src/app/dashboard/helpers/` (`CATEGORY_BADGE_CLASSES`, `formatEventSchedule`, `getRelativeDayBadge`, `useClientLocalDate`), `EventCard` (`16:10` `next/image` with broken-image fallback, INR `₹`/`Free`, `line-clamp-2` long-title handling, `44×44px` `aria-pressed` Save button), `EventGrid` (`1/2/3/4` columns), and `DashboardInteractiveView`. Verified `tsc`, `lint`, and `build`.
 - **Subtask 08 (`[x]`)**: Built `FilterBar` (category pills, native date dropdown, INR max-price slider disabled when free-only is toggled, free-events toggle, active-filter count & clear button), custom sleepy-owl SVG `EmptyState`, `filter-state.helper.ts`, `vitest.config.mts`, and 8 fixed-clock unit tests (`event-filter.rules.test.ts` & `event.validator.test.ts`) covering weekend/month-end boundaries, AND filtering, sorting, schema validation, and DTO mapping. Verified `vitest`, `tsc`, `lint`, and `build`.
+- **Subtask 09 (`[x]`)**: Moved all tests to top-level `tests/` grouped by task name (`tests/task-08/event-filter.rules.test.ts`, `tests/task-08/event.validator.test.ts`), removed `src/modules/domain/validators/__tests__/`, and updated `vitest.config.mts` and `AGENTS.md` so all future tests stay centralized under `tests/task-XX/`. Verified `vitest`, `tsc`, and `lint`.
