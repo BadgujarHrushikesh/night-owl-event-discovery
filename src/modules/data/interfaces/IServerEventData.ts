@@ -1,11 +1,10 @@
+import type { DATA_SOURCE_CONFIG } from "@/modules/config";
 import type { EventCategory } from "@/modules/domain/interfaces";
 
 /**
  * Audit metadata that a server payload may include.
  */
 export interface EventServerAuditDto {
-  createdAt?: string;
-  updatedAt?: string;
   source?: string;
   version?: number;
 }
@@ -29,7 +28,6 @@ export interface EventServerDto {
   internalCode?: string;
   organizerEmail?: string;
   capacity?: number;
-  isPublished?: boolean;
   audit?: EventServerAuditDto;
 }
 
@@ -46,5 +44,5 @@ export interface GetEventsServiceRequest {
 export interface GetEventsServiceResponse {
   payload: unknown;
   status: number;
-  source: "local-json";
+  source: typeof DATA_SOURCE_CONFIG.LOCAL_JSON_SOURCE;
 }

@@ -17,7 +17,6 @@ import {
   useIsFinePointer,
 } from "@/app/dashboard/helpers";
 import { cn, formatPriceInr } from "@/common/helpers";
-import { DATA_SOURCE_CONFIG } from "@/modules/config";
 import type { EventClientModel } from "@/modules/domain/interfaces";
 
 export interface EventCardProps {
@@ -80,7 +79,7 @@ export function EventCard({
   const handleImageError = (): void => {
     if (!hasImageError) {
       setHasImageError(true);
-      setImgSrc(DATA_SOURCE_CONFIG.FALLBACK_EVENT_IMAGE);
+      setImgSrc(EVENT_CARD_COPY.FALLBACK_IMAGE);
     }
   };
 

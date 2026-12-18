@@ -9,8 +9,16 @@ import type {
  * Normalizes a Date to local midnight so calendar-day comparisons stay accurate
  * across DST transitions, weekend rollovers, and month-end boundaries.
  */
-export function toLocalMidnight(date: Date): Date {
+function toLocalMidnight(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function addLocalDays(localMidnight: Date, days: number): Date {
+  return new Date(
+    localMidnight.getFullYear(),
+    localMidnight.getMonth(),
+    localMidnight.getDate() + days
+  );
 }
 
 /**
@@ -20,12 +28,10 @@ export function resolveEventLocalDate(
   daysFromToday: number,
   referenceDate: Date = new Date()
 ): Date {
-  const base = toLocalMidnight(referenceDate);
-  base.setDate(base.getDate() + daysFromToday);
-  return base;
+  return addLocalDays(toLocalMidnight(referenceDate), daysFromToday);
 }
 
-export function isSameLocalDay(left: Date, right: Date): boolean {
+function isSameLocalDay(left: Date, right: Date): boolean {
   return (
     left.getFullYear() === right.getFullYear() &&
     left.getMonth() === right.getMonth() &&
@@ -54,21 +60,13 @@ export function isThisWeekendLocal(
     return isSameLocalDay(target, today);
   }
   if (dayOfWeek === 6) {
-    const sunday = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+    const sunday = addLocalDays(today, 1);
     return isSameLocalDay(target, today) || isSameLocalDay(target, sunday);
   }
 
   const daysUntilSaturday = 6 - dayOfWeek;
-  const saturday = new Date(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate() + daysUntilSaturday
-  );
-  const sunday = new Date(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate() + daysUntilSaturday + 1
-  );
+  const saturday = addLocalDays(today, daysUntilSaturday);
+  const sunday = addLocalDays(today, daysUntilSaturday + 1);
   return isSameLocalDay(target, saturday) || isSameLocalDay(target, sunday);
 }
 

@@ -1,9 +1,10 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { EVENT_CARD_COPY } from "@/app/dashboard/constants";
 import { formatPriceInr, formatTime12h } from "@/common/helpers";
 import { FetchServiceError } from "@/common/services/fetchService";
-import { DATA_SOURCE_CONFIG, DATE_FILTER_KEYS } from "@/modules/config";
+import { DATE_FILTER_KEYS } from "@/modules/config";
 import { mapServiceErrorByStatusCode } from "@/modules/data/services";
 import { getEventsInformationUsecase } from "@/modules/domain/usecases";
 import { filterAndSortEvents } from "@/modules/config/validators";
@@ -23,7 +24,7 @@ describe("edge cases & end-to-end usecase (task-12)", () => {
     const fallbackPath = path.join(
       process.cwd(),
       "public",
-      DATA_SOURCE_CONFIG.FALLBACK_EVENT_IMAGE.replace(/^\//, "")
+      EVENT_CARD_COPY.FALLBACK_IMAGE.replace(/^\//, "")
     );
     expect(existsSync(fallbackPath)).toBe(true);
   });

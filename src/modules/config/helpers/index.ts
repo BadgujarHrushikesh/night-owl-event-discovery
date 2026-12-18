@@ -1,4 +1,1 @@
-export {
-  readLocalEventsJsonPayload,
-  type LocalEventsReadOptions,
-} from "./jsonReaderHelper";
+export { readLocalEventsJsonPayload } from "./jsonReaderHelper";

@@ -69,6 +69,7 @@ export const EVENT_CARD_COPY = {
   TODAY_BADGE: "Tonight",
   TOMORROW_BADGE: "Tomorrow",
   IMAGE_UNAVAILABLE_ALT: "Night Owl event artwork placeholder",
+  FALLBACK_IMAGE: "/images/events/fallback-night-owl.svg",
 } as const;
 
 export const EMPTY_STATE_COPY = {

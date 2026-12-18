@@ -9,7 +9,6 @@ export const DATA_SOURCE_CONFIG = {
    * visibly demonstrates realistic skeleton loading UX while staying within 2-3s.
    */
   SIMULATED_API_DELAY_MS: 2200,
-  FALLBACK_EVENT_IMAGE: "/images/events/fallback-night-owl.svg",
   LOCAL_JSON_SOURCE: "local-json",
 } as const;
 
@@ -33,7 +32,6 @@ export const SERVICE_ERROR_CODES = {
   SERVER_ERROR: "SERVER_ERROR",
   NETWORK_ERROR: "NETWORK_ERROR",
   INVALID_RESPONSE: "INVALID_RESPONSE",
-  UNKNOWN: "UNKNOWN",
 } as const;
 
 export interface ServiceStatusErrorEntry {

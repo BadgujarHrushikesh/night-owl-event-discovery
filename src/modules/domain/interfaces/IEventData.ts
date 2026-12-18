@@ -1,4 +1,8 @@
-import { CATEGORY_KEYS, DATE_FILTER_KEYS } from "@/modules/config";
+import {
+  CATEGORY_KEYS,
+  DATA_SOURCE_CONFIG,
+  DATE_FILTER_KEYS,
+} from "@/modules/config";
 
 /**
  * Supported Night Owl event category union derived from module config keys.
@@ -59,6 +63,6 @@ export interface GetEventsInformationOptions {
 export interface EventsCollectionResult {
   events: ReadonlyArray<EventClientModel>;
   totalCount: number;
-  source: "local-json";
+  source: typeof DATA_SOURCE_CONFIG.LOCAL_JSON_SOURCE;
   fetchedAtIso: string;
 }

@@ -3,11 +3,14 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CATEGORY_LABELS, SAVED_DRAWER_COPY } from "@/app/dashboard/constants";
+import {
+  CATEGORY_LABELS,
+  EVENT_CARD_COPY,
+  SAVED_DRAWER_COPY,
+} from "@/app/dashboard/constants";
 import { formatEventSchedule } from "@/app/dashboard/helpers";
 import { Button } from "@/common/components";
 import { formatPriceInr } from "@/common/helpers";
-import { DATA_SOURCE_CONFIG } from "@/modules/config";
 import type { EventClientModel } from "@/modules/domain/interfaces";
 
 export interface SavedEventsDrawerProps {
@@ -65,7 +68,7 @@ function SavedDrawerItem({
           fill
           sizes="112px"
           unoptimized={imgSrc.endsWith(".svg")}
-          onError={() => setImgSrc(DATA_SOURCE_CONFIG.FALLBACK_EVENT_IMAGE)}
+          onError={() => setImgSrc(EVENT_CARD_COPY.FALLBACK_IMAGE)}
           className="object-cover"
         />
       </div>
