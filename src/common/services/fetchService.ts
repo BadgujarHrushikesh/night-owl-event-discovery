@@ -107,14 +107,6 @@ export class FetchService {
     return this.request<TData>(pathOrUrl, { ...options, method: "GET" });
   }
 
-  public async post<TData>(
-    pathOrUrl: string,
-    body?: unknown,
-    options: Omit<FetchRequestOptions, "method" | "body"> = {}
-  ): Promise<FetchServiceResponse<TData>> {
-    return this.request<TData>(pathOrUrl, { ...options, method: "POST", body });
-  }
-
   public async request<TData>(
     pathOrUrl: string,
     options: FetchRequestOptions = {}

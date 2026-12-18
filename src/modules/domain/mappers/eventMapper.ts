@@ -63,8 +63,6 @@ export function mapGetEventsResponse(
   const events = validation.events.map(mapEventDtoToClient);
   return {
     events,
-    totalCount: events.length,
-    source: serviceResponse.source,
     fetchedAtIso: new Date().toISOString(),
   };
 }

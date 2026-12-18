@@ -1,4 +1,3 @@
-import type { DATA_SOURCE_CONFIG } from "@/modules/config";
 import type { EventCategory } from "@/modules/domain/interfaces";
 
 /**
@@ -43,6 +42,4 @@ export interface GetEventsServiceRequest {
  */
 export interface GetEventsServiceResponse {
   payload: unknown;
-  status: number;
-  source: typeof DATA_SOURCE_CONFIG.LOCAL_JSON_SOURCE;
 }

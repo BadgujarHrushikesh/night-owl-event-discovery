@@ -46,35 +46,3 @@ export function writeStorageString(key: string, value: string): StorageWriteResu
     return { ok: false, reason: "unknown" };
   }
 }
-
-export function readStorageJson<TValue>(
-  key: string,
-  fallback: TValue,
-  validate?: (candidate: unknown) => candidate is TValue
-): TValue {
-  const raw = readStorageString(key);
-  if (raw === null) {
-    return fallback;
-  }
-
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    if (validate && !validate(parsed)) {
-      return fallback;
-    }
-    return parsed as TValue;
-  } catch {
-    return fallback;
-  }
-}
-
-export function writeStorageJson<TValue>(
-  key: string,
-  value: TValue
-): StorageWriteResult {
-  try {
-    return writeStorageString(key, JSON.stringify(value));
-  } catch {
-    return { ok: false, reason: "unknown" };
-  }
-}

@@ -13,8 +13,8 @@ describe("edge cases & end-to-end usecase (task-12)", () => {
   it("loads and maps >= 16 Mumbai events via getEventsInformationUsecase including free, today, next-month, and long-title", async () => {
     const result = await getEventsInformationUsecase({ delayMs: 0 });
 
-    expect(result.source).toBe("local-json");
-    expect(result.totalCount).toBeGreaterThanOrEqual(16);
+    expect(result.events.length).toBeGreaterThanOrEqual(16);
+    expect(result.fetchedAtIso.length).toBeGreaterThan(0);
     expect(result.events.some((e) => e.price === 0)).toBe(true);
     expect(result.events.some((e) => e.daysFromToday === 0)).toBe(true);
     expect(result.events.some((e) => e.daysFromToday >= 30)).toBe(true);

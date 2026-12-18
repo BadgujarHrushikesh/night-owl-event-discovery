@@ -2,12 +2,10 @@ export {
   CATEGORY_BADGE_CLASSES,
   formatEventSchedule,
   getRelativeDayBadge,
-  type FormattedEventSchedule,
 } from "./eventPresentationHelper";
 export {
   countActiveFilters,
   DEFAULT_EVENT_FILTERS,
-  hasActiveFilters,
 } from "./filterStateHelper";
 export {
   createSavedEventsStore,
@@ -20,7 +18,4 @@ export {
 } from "./savedEventsHelper";
 export { useClientLocalDate } from "./useClientLocalDate";
 export { useIsFinePointer } from "./useIsFinePointer";
-export {
-  useSavedEvents,
-  type UseSavedEventsResult,
-} from "./useSavedEvents";
+export { useSavedEvents } from "./useSavedEvents";

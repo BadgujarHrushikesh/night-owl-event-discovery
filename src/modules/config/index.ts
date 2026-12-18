@@ -9,7 +9,6 @@ export const DATA_SOURCE_CONFIG = {
    * visibly demonstrates realistic skeleton loading UX while staying within 2-3s.
    */
   SIMULATED_API_DELAY_MS: 2200,
-  LOCAL_JSON_SOURCE: "local-json",
 } as const;
 
 export const DATA_ENDPOINTS = {

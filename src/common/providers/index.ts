@@ -1,6 +1,1 @@
-export {
-  AppUIProvider,
-  useAppUI,
-  type AppUIContextValue,
-  type AppUIProviderProps,
-} from "./AppUIProvider";
+export { AppUIProvider, useAppUI } from "./AppUIProvider";

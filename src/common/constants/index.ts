@@ -13,7 +13,6 @@ export const APP_META = {
 
 export const APP_ROUTES = {
   HOME: "/",
-  DASHBOARD: "/dashboard",
 } as const;
 
 export const LANDMARK_IDS = {
@@ -39,11 +38,9 @@ export const THEME_CONFIG = {
 
 export const STORAGE_KEYS = {
   SAVED_EVENTS: "night-owl-saved-events",
-  THEME: THEME_CONFIG.STORAGE_KEY,
 } as const;
 
 export const CURRENCY_CONFIG = {
-  CODE: "INR",
   SYMBOL: "₹",
   LOCALE: "en-IN",
   FREE_LABEL: "Free",

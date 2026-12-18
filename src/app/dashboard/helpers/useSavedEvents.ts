@@ -10,7 +10,6 @@ export interface UseSavedEventsResult {
   savedEvents: ReadonlyArray<EventClientModel>;
   savedCount: number;
   storageWarning: boolean;
-  isSaved: (eventId: string) => boolean;
   toggleSave: (eventId: string) => void;
   removeSaved: (eventId: string) => void;
   clearSaved: () => void;
@@ -65,11 +64,6 @@ export function useSavedEvents(
     return ordered;
   }, [catalogEvents, snapshot.ids]);
 
-  const isSaved = useCallback(
-    (eventId: string) => savedIds.has(eventId),
-    [savedIds]
-  );
-
   const toggleSave = useCallback(
     (eventId: string) => {
       sharedSavedEventsStore.toggle(eventId, validIdSet);
@@ -90,7 +84,6 @@ export function useSavedEvents(
     savedEvents,
     savedCount: savedEvents.length,
     storageWarning: snapshot.storageRestricted,
-    isSaved,
     toggleSave,
     removeSaved,
     clearSaved,

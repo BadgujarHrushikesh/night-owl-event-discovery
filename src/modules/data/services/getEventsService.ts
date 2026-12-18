@@ -76,8 +76,6 @@ export async function getEventsService(
     });
     return {
       payload,
-      status: 200,
-      source: DATA_SOURCE_CONFIG.LOCAL_JSON_SOURCE,
     };
   } catch (error) {
     throw mapServiceErrorByStatusCode(error);

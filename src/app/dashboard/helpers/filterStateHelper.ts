@@ -13,13 +13,6 @@ export const DEFAULT_EVENT_FILTERS: EventFilterState = {
 };
 
 /**
- * Returns true if any filter or search query narrows the default feed.
- */
-export function hasActiveFilters(filters: EventFilterState): boolean {
-  return countActiveFilters(filters) > 0;
-}
-
-/**
  * Counts active filter criteria for UI badges and reset visibility.
  */
 export function countActiveFilters(filters: EventFilterState): number {

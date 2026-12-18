@@ -16,7 +16,6 @@
   --subtle: #9e96d8;
   --accent: #8b7cf6;
   --accent-hover: #9f92fa;
-  --accent-ink: #12102e;
   --accent-strong: #6756e8;
   --accent-strong-ink: #ffffff;
   --lavender: #c9c1ff;
@@ -42,7 +41,6 @@
   --subtle: #5f598d;
   --accent: #5b48e0;
   --accent-hover: #4936cf;
-  --accent-ink: #ffffff;
   --accent-strong: #5b48e0;
   --accent-strong-ink: #ffffff;
   --lavender: #4b3bc4;
@@ -68,7 +66,6 @@
   --color-subtle: var(--subtle);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-accent-ink: var(--accent-ink);
   --color-accent-strong: var(--accent-strong);
   --color-accent-strong-ink: var(--accent-strong-ink);
   --color-lavender: var(--lavender);

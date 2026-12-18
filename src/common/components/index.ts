@@ -1,6 +1,6 @@
-export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from "./Button";
-export { Dropdown, type DropdownOption, type DropdownProps } from "./Dropdown";
-export { Footer, type FooterProps } from "./Footer";
-export { Header, type HeaderProps } from "./Header";
-export { OwlLogo, type OwlLogoProps } from "./OwlLogo";
-export { ThemeToggle, type AppTheme, type ThemeToggleProps } from "./ThemeToggle";
+export { Button } from "./Button";
+export { Dropdown, type DropdownOption } from "./Dropdown";
+export { Footer } from "./Footer";
+export { Header } from "./Header";
+export { OwlLogo } from "./OwlLogo";
+export { ThemeToggle } from "./ThemeToggle";
