@@ -19,7 +19,7 @@ export function Footer({ className }: FooterProps) {
       <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
         <div className="space-y-1">
           <p className="font-display font-semibold text-foreground">
-            {APP_META.NAME} — {APP_META.CITY}
+            {APP_META.NAME} - {APP_META.CITY}
           </p>
           <p className="text-xs text-subtle">{APP_META.FOOTER_NOTE}</p>
         </div>

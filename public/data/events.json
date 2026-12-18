@@ -25,7 +25,7 @@
     "tags": ["street-food", "free-walk", "late-night"],
     "image": "/images/events/evt-02.jpg",
     "imageAlt": "Glowing lanterns and sizzling charcoal seekh skewers along a bustling Mumbai night food street",
-    "description": "Guided community walk through South Mumbai's iconic nocturnal food lane—pay only for what you choose to taste at heritage stalls."
+    "description": "Guided community walk through South Mumbai's iconic nocturnal food lane - pay only for what you choose to taste at heritage stalls."
   },
   {
     "id": "evt-03",
@@ -123,7 +123,7 @@
     "tags": ["vinyl", "sound-art", "courtyard"],
     "image": "/images/events/evt-09.jpg",
     "imageAlt": "Neoclassical stone archway in Fort Mumbai lit by warm Edison bulbs and glowing turntable decks",
-    "description": "Quadraphonic vinyl listening bar meets live tape-loop sculpture inside a century-old Fort courtyard—bring cushions for the stone steps."
+    "description": "Quadraphonic vinyl listening bar meets live tape-loop sculpture inside a century-old Fort courtyard - bring cushions for the stone steps."
   },
   {
     "id": "evt-10",
@@ -151,7 +151,7 @@
     "tags": ["acoustic", "open-mic", "free-entry"],
     "image": "/images/events/evt-11.jpg",
     "imageAlt": "Intimate seaside acoustic guitar circle with string lights overlooking dark ocean waves",
-    "description": "Zero-amplification acoustic jam and singer-songwriter circle beside the sea wall—listeners and acoustic players welcome."
+    "description": "Zero-amplification acoustic jam and singer-songwriter circle beside the sea wall - listeners and acoustic players welcome."
   },
   {
     "id": "evt-12",

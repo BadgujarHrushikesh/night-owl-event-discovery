@@ -22,9 +22,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Night Owl — Mumbai After-Hours Event Discovery",
-  description:
-    "Discover, filter, and save curated late-evening music, comedy, food, film, and art events across Mumbai.",
+  title: "Night Owl - Discover Curated Late-Night Events in Mumbai",
+  description: "Discover curated late-night events across Mumbai.",
 };
 
 /**

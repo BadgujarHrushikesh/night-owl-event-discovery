@@ -27,7 +27,7 @@ export const DASHBOARD_HERO_COPY = {
 
 export const DASHBOARD_FILTER_COPY = {
   SECTION_HEADING: "Discover Events",
-  SECTION_SUBHEADING: "Filter by mood, schedule, or budget—sorted chronologically.",
+  SECTION_SUBHEADING: "Filter by mood, schedule, or budget - sorted chronologically.",
   CATEGORY_LABEL: "Category",
   ALL_CATEGORIES_LABEL: "All Vibes",
   DATE_LABEL: "When",
