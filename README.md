@@ -1,4 +1,4 @@
-# Night Owl — Mumbai After-Hours Event Discovery
+# Night Owl - Mumbai After-Hours Event Discovery
 
 A responsive, dark-first Event Discovery Dashboard for curated late-evening events across **Mumbai** (`music`, `comedy`, `food`, `film`, `art`), built with **Next.js 16 (App Router)**, **React 19**, **TypeScript (`strict: true`)**, **Tailwind CSS v4**, and **Framer Motion** using **100% local JSON data** (`public/data/events.json`).
 
