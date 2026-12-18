@@ -1,6 +1,4 @@
 export {
-  extractEventRecordsFromPayload,
-  mapEventDtosToClientList,
   mapEventDtoToClient,
   mapGetEventsRequest,
   mapGetEventsResponse,

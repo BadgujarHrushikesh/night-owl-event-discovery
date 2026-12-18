@@ -5,11 +5,5 @@ export type {
   EventClientModel,
   EventFilterState,
   EventsCollectionResult,
-  EventServerAuditDto,
-  EventServerDto,
-  EventsServerEnvelopeDto,
-  EventValidationIssue,
-  EventValidationResult,
   GetEventsInformationOptions,
-  GetEventsServiceRequest,
 } from "./IEventData";

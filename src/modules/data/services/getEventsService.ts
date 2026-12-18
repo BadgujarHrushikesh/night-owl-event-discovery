@@ -7,7 +7,10 @@ import {
   SERVICE_STATUS_ERROR_MAP,
 } from "@/modules/config";
 import { readLocalEventsJsonPayload } from "@/modules/config/helpers";
-import type { GetEventsServiceRequest } from "@/modules/domain/interfaces";
+import type {
+  GetEventsServiceRequest,
+  GetEventsServiceResponse,
+} from "@/modules/data/interfaces";
 
 /**
  * Maps HTTP status / FetchServiceError codes into clear, consistent service errors.
@@ -58,7 +61,7 @@ export async function getEventsService(
   request: GetEventsServiceRequest = {
     delayMs: DATA_SOURCE_CONFIG.SIMULATED_API_DELAY_MS,
   }
-): Promise<unknown> {
+): Promise<GetEventsServiceResponse> {
   const endpoint = DATA_ENDPOINTS.EVENTS;
   const headers: Record<string, string> = {
     [DATA_HEADERS.ACCEPT]: DATA_HEADERS.APPLICATION_JSON,
@@ -66,11 +69,16 @@ export async function getEventsService(
   };
 
   try {
-    return await readLocalEventsJsonPayload({
+    const payload = await readLocalEventsJsonPayload({
       endpoint,
       headers,
       delayMs: request.delayMs,
     });
+    return {
+      payload,
+      status: 200,
+      source: DATA_SOURCE_CONFIG.LOCAL_JSON_SOURCE,
+    };
   } catch (error) {
     throw mapServiceErrorByStatusCode(error);
   }

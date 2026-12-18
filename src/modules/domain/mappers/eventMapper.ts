@@ -1,15 +1,18 @@
 import { DATA_SOURCE_CONFIG } from "@/modules/config";
+import { validateEventsPayload } from "@/modules/config/validators";
+import type {
+  EventServerDto,
+  GetEventsServiceRequest,
+  GetEventsServiceResponse,
+} from "@/modules/data/interfaces";
 import type {
   EventClientModel,
   EventsCollectionResult,
-  EventServerDto,
   GetEventsInformationOptions,
-  GetEventsServiceRequest,
 } from "@/modules/domain/interfaces";
-import { validateEventsPayload } from "@/modules/config/validators";
 
 /**
- * Maps incoming usecase options into the normalized service request shape.
+ * Maps incoming usecase options into the normalized server request shape.
  */
 export function mapGetEventsRequest(
   options: GetEventsInformationOptions = {}
@@ -17,29 +20,6 @@ export function mapGetEventsRequest(
   return {
     delayMs: options.delayMs ?? DATA_SOURCE_CONFIG.SIMULATED_API_DELAY_MS,
   };
-}
-
-/**
- * Extracts raw event records from either a bare JSON array (`public/data/events.json`)
- * or an enveloped payload (`{ data: [...] }`).
- */
-export function extractEventRecordsFromPayload(
-  payload: unknown
-): ReadonlyArray<unknown> | null {
-  if (Array.isArray(payload)) {
-    return payload;
-  }
-
-  if (
-    typeof payload === "object" &&
-    payload !== null &&
-    "data" in payload &&
-    Array.isArray((payload as { data: unknown }).data)
-  ) {
-    return (payload as { data: ReadonlyArray<unknown> }).data;
-  }
-
-  return null;
 }
 
 /**
@@ -64,22 +44,13 @@ export function mapEventDtoToClient(dto: EventServerDto): EventClientModel {
 }
 
 /**
- * Maps an array of validated server DTOs into client-ready models.
- */
-export function mapEventDtosToClientList(
-  dtos: ReadonlyArray<EventServerDto>
-): ReadonlyArray<EventClientModel> {
-  return dtos.map(mapEventDtoToClient);
-}
-
-/**
- * Validates the raw service JSON payload and maps Server DTOs into the consistent
- * client `EventsCollectionResult` returned by `getEventsInformationUsecase`.
+ * Validates the server response payload and maps Server DTOs into the client
+ * `EventsCollectionResult` returned by `getEventsInformationUsecase`.
  */
 export function mapGetEventsResponse(
-  rawPayload: unknown
+  serviceResponse: GetEventsServiceResponse
 ): EventsCollectionResult {
-  const validation = validateEventsPayload(rawPayload);
+  const validation = validateEventsPayload(serviceResponse.payload);
 
   if (!validation.valid) {
     const summary = validation.issues
@@ -89,11 +60,11 @@ export function mapGetEventsResponse(
     throw new Error(`Invalid events payload: ${summary}`);
   }
 
-  const events = mapEventDtosToClientList(validation.events);
+  const events = validation.events.map(mapEventDtoToClient);
   return {
     events,
     totalCount: events.length,
-    source: DATA_SOURCE_CONFIG.LOCAL_JSON_SOURCE,
+    source: serviceResponse.source,
     fetchedAtIso: new Date().toISOString(),
   };
 }

@@ -68,5 +68,5 @@ DashboardEventsLoader (RSC + Suspense)
         └─▶ mapGetEventsResponse (validates + maps Server DTO -> EventClientModel)
 ```
 
-- **Server DTO → Client Mapper (`src/modules/domain/mappers/eventMapper.ts`)**: `extractEventRecordsFromPayload` accepts either a bare JSON array or an enveloped `{ data: [...], meta: {...} }` payload, and `mapEventDtoToClient` strips any backend-only metadata (`internalCode`, `organizerEmail`, `capacity`, `audit`) before data reaches UI components.
+- **Server DTO → Client Mapper (`src/modules/domain/mappers/eventMapper.ts`)**: `mapGetEventsResponse` validates the `GetEventsServiceResponse.payload` via `validateEventsPayload` and maps each `EventServerDto` into `EventClientModel` via `mapEventDtoToClient`, stripping backend-only metadata (`internalCode`, `organizerEmail`, `capacity`, `audit`) before data reaches UI components.
 - **Status-Code Error Mapping (`src/modules/data/services/getEventsService.ts`)**: `mapServiceErrorByStatusCode` normalizes errors using `SERVICE_STATUS_ERROR_MAP` (`400`, `401`, `403`, `404`, `408`, `500`, `502`, `503`).

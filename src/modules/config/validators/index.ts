@@ -7,4 +7,8 @@ export {
   resolveEventLocalDate,
   toLocalMidnight,
 } from "./eventFilterRules";
-export { validateEventsPayload } from "./eventValidator";
+export {
+  validateEventsPayload,
+  type EventValidationIssue,
+  type EventValidationResult,
+} from "./eventValidator";

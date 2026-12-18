@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CATEGORY_KEYS } from "@/modules/config";
-import type { EventServerDto } from "@/modules/domain/interfaces";
-import { mapEventDtoToClient } from "@/modules/domain/mappers";
 import { validateEventsPayload } from "@/modules/config/validators";
+import type { EventServerDto } from "@/modules/data/interfaces";
+import { mapEventDtoToClient } from "@/modules/domain/mappers";
 
 describe("event.validator & event.mapper", () => {
   it("validates public/data/events.json cleanly with >= 16 events", () => {

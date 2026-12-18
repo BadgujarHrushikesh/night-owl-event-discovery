@@ -1,10 +1,25 @@
 import { CATEGORY_KEYS } from "@/modules/config";
-import type {
-  EventCategory,
-  EventServerDto,
-  EventValidationIssue,
-  EventValidationResult,
-} from "@/modules/domain/interfaces";
+import type { EventServerDto } from "@/modules/data/interfaces";
+import type { EventCategory } from "@/modules/domain/interfaces";
+
+/**
+ * Individual field validation issue reported by the runtime schema validator.
+ */
+export interface EventValidationIssue {
+  index: number;
+  eventId?: string;
+  field: string;
+  message: string;
+}
+
+/**
+ * Result of validating an unknown JSON events payload against server DTO rules.
+ */
+export interface EventValidationResult {
+  valid: boolean;
+  events: ReadonlyArray<EventServerDto>;
+  issues: ReadonlyArray<EventValidationIssue>;
+}
 
 const VALID_CATEGORIES = new Set<string>(Object.values(CATEGORY_KEYS));
 const TIME_24H_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;

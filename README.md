@@ -69,12 +69,13 @@ Open [http://localhost:3000](http://localhost:3000) (or `/dashboard`).
 │   │   │   ├── helpers/jsonReaderHelper.ts # Static-scoped local JSON reader
 │   │   │   └── validators/              # eventValidator.ts & eventFilterRules.ts
 │   │   ├── domain/
-│   │   │   ├── interfaces/IEventData.ts # interface-first client models & future-proof server DTOs
-│   │   │   ├── mappers/eventMapper.ts   # Request & response mappers (strips backend-only fields)
-│   │   │   └── usecases/                # getEventsInformationUsecase ("use server" client-server fence)
+│   │   │   ├── interfaces/IEventData.ts     # Client models & usecase return contracts
+│   │   │   ├── mappers/eventMapper.ts       # Request & response mappers (server DTO -> client model)
+│   │   │   └── usecases/                    # getEventsInformationUsecase ("use server" client-server fence)
 │   │   └── data/
-│   │       ├── services/                # getEventsService (headers, endpoint, local JSON + error map)
-│   │       └── repositories/            # EventRepository (maps usecase keys to services)
+│   │       ├── interfaces/IServerEventData.ts # Raw server DTOs & GetEventsServiceResponse
+│   │       ├── services/                    # getEventsService (headers, endpoint, local JSON + error map)
+│   │       └── repositories/                # EventRepository (maps usecase keys to services)
 │   └── app/
 │       ├── layout.tsx & globals.css     # Google fonts, zero-flash theme script, @theme inline tokens
 │       ├── page.tsx                     # Renders the dashboard at `/`
@@ -94,9 +95,9 @@ Open [http://localhost:3000](http://localhost:3000) (or `/dashboard`).
 ### 1. Strict Data Layer (`Usecase → EventRepository → getEventsService`)
 - **`FetchService` (`src/common/services/fetchService.ts`)**: Extendable HTTP/JSON utility supporting query serialization, `AbortSignal`-aware timeouts, structured `FetchServiceError` handling, and a configurable `delayMs` (`2200ms` in `src/modules/config/index.ts`) so static JSON reads demonstrate realistic loading skeleton UX.
 - **`readLocalEventsJsonPayload` (`src/modules/config/helpers/jsonReaderHelper.ts`)**: Uses static `path.join(process.cwd(), "public", "data", "events.json")` on the server (so Next.js Turbopack traces only `events.json`, not the entire project) and `fetchService.get("/data/events.json")` in browser contexts.
-- **`getEventsService` (`src/modules/data/services/getEventsService.ts`)**: Configures `endpoint` and `headers`, loads `public/data/events.json`, and maps failures by HTTP/error code (`SERVICE_STATUS_ERROR_MAP`).
+- **`getEventsService` (`src/modules/data/services/getEventsService.ts`)**: Configures `endpoint` and `headers`, loads `public/data/events.json`, returns a typed `GetEventsServiceResponse` (`src/modules/data/interfaces/IServerEventData.ts`), and maps failures by HTTP/error code (`SERVICE_STATUS_ERROR_MAP`).
 - **`EventRepository` (`src/modules/data/repositories/eventRepository.ts`)**: Pure mapping object (`{ getEventsInformation: getEventsService }`) linking usecases to server-side services.
-- **`getEventsInformationUsecase` (`src/modules/domain/usecases/getEventsInformationUsecase.ts`)**: `"use server"` client–server fence running `mapGetEventsRequest` → `EventRepository.getEventsInformation` → `mapGetEventsResponse` (`validateEventsPayload` + `mapEventDtoToClient`, stripping internal backend metadata) and returning a consistent `EventsCollectionResult` (`source: "local-json"`).
+- **`getEventsInformationUsecase` (`src/modules/domain/usecases/getEventsInformationUsecase.ts`)**: `"use server"` client–server fence running `mapGetEventsRequest` → `EventRepository.getEventsInformation` → `mapGetEventsResponse` (validating raw server DTOs and mapping them into client models `src/modules/domain/interfaces/IEventData.ts`, stripping internal backend metadata) and returning `EventsCollectionResult` (`source: "local-json"`).
 
 ### 2. Zero-Flash Theme & Next.js 16 Partial Prerender Streaming
 - **Zero-Flash Theme (`src/app/layout.tsx`, `src/common/components/ThemeToggle.tsx`, `src/app/globals.css`)**: A tiny synchronous `<script>` in `<head>` reads `localStorage` (`night-owl-theme`) and sets `data-theme` (`dark` default, or `light`) before first paint. `ThemeToggle` renders both sun and moon SVGs controlled by `[html[data-theme='...']_&]` CSS rules, avoiding hydration mismatches and synchronizing across tabs via `window` `"storage"` events.

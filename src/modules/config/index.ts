@@ -4,15 +4,12 @@
  */
 
 export const DATA_SOURCE_CONFIG = {
-  EVENTS_PUBLIC_URL: "/data/events.json",
-  EVENTS_DISK_PATH_SEGMENTS: ["public", "data", "events.json"] as const,
   /**
    * 2.2s simulated latency used by the common fetch service so the dashboard
    * visibly demonstrates realistic skeleton loading UX while staying within 2-3s.
    */
   SIMULATED_API_DELAY_MS: 2200,
   FALLBACK_EVENT_IMAGE: "/images/events/fallback-night-owl.svg",
-  DEFAULT_CITY: "Mumbai",
   LOCAL_JSON_SOURCE: "local-json",
 } as const;
 
@@ -95,7 +92,6 @@ export const DATE_FILTER_KEYS = {
 } as const;
 
 export const DOMAIN_LIMITS = {
-  MIN_EVENTS_REQUIRED: 16,
   MIN_PRICE_INR: 0,
   MAX_PRICE_INR: 3000,
   PRICE_STEP_INR: 100,
