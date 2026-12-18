@@ -77,15 +77,15 @@ Open [http://localhost:3000](http://localhost:3000) (or `/dashboard`).
 │   │       ├── services/                    # getEventsService (headers, endpoint, local JSON + error map)
 │   │       └── repositories/                # EventRepository (maps usecase keys to services)
 │   └── app/
-│       ├── layout.tsx & globals.css     # Google fonts, zero-flash theme script, @theme inline tokens
+│       ├── layout.tsx, globals.css & icon.svg # Google fonts, zero-flash theme script, @theme inline tokens, app icon
 │       ├── page.tsx                     # Renders the dashboard at `/`
 │       └── dashboard/
 │           ├── page.tsx & loading.tsx   # Partial Prerender shell + <Suspense> streaming boundary
 │           ├── constants/index.ts       # Dashboard copy & lookup tables (no magic strings)
 │           ├── helpers/                 # Presentation styles, filter state, useSavedEvents, useClientLocalDate, useIsFinePointer
-│           └── components/              # DashboardShell, HeroSection, FilterBar, EventGrid, EventCard, SavedEventsDrawer, EmptyState, Skeleton
+│           └── components/              # DashboardEventsLoader, DashboardInteractiveView, DashboardShell, HeroSection, FilterBar, EventGrid, EventCard, SavedEventsDrawer, EmptyState, EventGridSkeleton
 ├── docs/                                # ER diagram, static data contract, Postman collection
-└── tests/                               # Top-level Vitest suites grouped by task (task-08, task-10, task-12)
+└── tests/                               # Unit and integration test suites (Vitest)
 ```
 
 ---
@@ -97,7 +97,7 @@ Open [http://localhost:3000](http://localhost:3000) (or `/dashboard`).
 - **`readLocalEventsJsonPayload` (`src/modules/config/helpers/jsonReaderHelper.ts`)**: Uses static `path.join(process.cwd(), "public", "data", "events.json")` on the server (so Next.js Turbopack traces only `events.json`, not the entire project) and `fetchService.get("/data/events.json")` in browser contexts.
 - **`getEventsService` (`src/modules/data/services/getEventsService.ts`)**: Configures `endpoint` and `headers`, loads `public/data/events.json`, returns a typed `GetEventsServiceResponse` (`src/modules/data/interfaces/IServerEventData.ts`), and maps failures by HTTP/error code (`SERVICE_STATUS_ERROR_MAP`).
 - **`EventRepository` (`src/modules/data/repositories/eventRepository.ts`)**: Pure mapping object (`{ getEventsInformation: getEventsService }`) linking usecases to server-side services.
-- **`getEventsInformationUsecase` (`src/modules/domain/usecases/getEventsInformationUsecase.ts`)**: `"use server"` client–server fence running `mapGetEventsRequest` → `EventRepository.getEventsInformation` → `mapGetEventsResponse` (validating raw server DTOs and mapping them into client models `src/modules/domain/interfaces/IEventData.ts`, stripping internal backend metadata) and returning `EventsCollectionResult` (`source: "local-json"`).
+- **`getEventsInformationUsecase` (`src/modules/domain/usecases/getEventsInformationUsecase.ts`)**: `"use server"` client–server fence running `mapGetEventsRequest` → `EventRepository.getEventsInformation` → `mapGetEventsResponse` (validating raw server DTOs and mapping them into client models `src/modules/domain/interfaces/IEventData.ts`, stripping internal backend metadata) and returning `EventsCollectionResult` (`{ events, fetchedAtIso }`).
 
 ### 2. Zero-Flash Theme & Next.js 16 Partial Prerender Streaming
 - **Zero-Flash Theme (`src/app/layout.tsx`, `src/common/components/ThemeToggle.tsx`, `src/app/globals.css`)**: A tiny synchronous `<script>` in `<head>` reads `localStorage` (`night-owl-theme`) and sets `data-theme` (`dark` default, or `light`) before first paint. `ThemeToggle` renders both sun and moon SVGs controlled by `[html[data-theme='...']_&]` CSS rules, avoiding hydration mismatches and synchronizing across tabs via `window` `"storage"` events.
@@ -116,7 +116,7 @@ Open [http://localhost:3000](http://localhost:3000) (or `/dashboard`).
 - **Global & Component Motion**: `AppUIProvider` (`src/common/providers/AppUIProvider.tsx`) wraps the tree in `<MotionConfig reducedMotion="user">`, paired with `useReducedMotion()` checks and a CSS `@media (prefers-reduced-motion: reduce)` rule in `globals.css`.
 - **Interactions**: Includes `HeroSection` scroll-triggered SVG parallax (`useScroll` + `useTransform`), staggered `EventGrid` entrance and `AnimatePresence` layout reordering, spring heart pop on `EventCard`, and `±5deg` 3D card tilt guarded by `useIsFinePointer()` (`(pointer: fine)` only—disabled on touch devices).
 - **Accessibility**: Skip link (`#main-content`), semantic landmarks, single `<h1>`, `44×44px` minimum touch targets on save/action buttons, `aria-pressed` states, `aria-live="polite"` result announcements, and broken-image fallback (`fallback-night-owl.svg`).
-- **Turbopack Windows/Node 24 Note**: [next.config.ts](file:///f:/Project/night-owl-event-discovery/next.config.ts) sets `experimental.turbopackPluginRuntimeStrategy: "forceWorkerThreads"` so `@tailwindcss/turbopack` builds cleanly without Windows loopback `EACCES` socket errors.
+- **Turbopack Windows/Node 24 Note**: [next.config.ts](next.config.ts) sets `experimental.turbopackPluginRuntimeStrategy: "forceWorkerThreads"` so `@tailwindcss/turbopack` builds cleanly without Windows loopback `EACCES` socket errors.
 
 ---
 
