@@ -2,6 +2,9 @@
 
 A responsive, dark-first Event Discovery Dashboard for curated late-evening events across **Mumbai** (`music`, `comedy`, `food`, `film`, `art`), built with **Next.js 16 (App Router)**, **React 19**, **TypeScript (`strict: true`)**, **Tailwind CSS v4**, and **Framer Motion** using **100% local JSON data** (`public/data/events.json`).
 
+- **Live Demo**: [https://night-owl-event-discovery.vercel.app/](https://night-owl-event-discovery.vercel.app/)
+- **Events JSON Endpoint**: [https://night-owl-event-discovery.vercel.app/data/events.json](https://night-owl-event-discovery.vercel.app/data/events.json)
+
 ---
 
 ## Features
@@ -178,4 +181,4 @@ erDiagram
 1. Push the repository to GitHub (`git push -u origin main`).
 2. Import the repository in **Vercel** (`Add New → Project`).
 3. Keep default Next.js build settings (`npm run build`, output `.next`). No environment variables or external databases are required because all event data is served statically from `public/data/events.json`.
-4. After deployment, update `baseUrl` in [docs/night-owl.postman_collection.json](docs/night-owl.postman_collection.json) to your deployed URL to verify `GET /data/events.json` against production.
+4. After deployment, update `baseUrl` in [docs/night-owl.postman_collection.json](docs/night-owl.postman_collection.json) to `https://night-owl-event-discovery.vercel.app` to verify `GET /data/events.json` against production.
