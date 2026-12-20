@@ -2,6 +2,9 @@
 
 A responsive, dark-first Event Discovery Dashboard for curated late-evening events across **Mumbai** (`music`, `comedy`, `food`, `film`, `art`), built with **Next.js 16 (App Router)**, **React 19**, **TypeScript (`strict: true`)**, **Tailwind CSS v4**, and **Framer Motion** using **100% local JSON data** (`public/data/events.json`).
 
+- **Live Demo**: [https://night-owl-event-discovery.vercel.app/](https://night-owl-event-discovery.vercel.app/)
+- **Events JSON Endpoint**: [https://night-owl-event-discovery.vercel.app/data/events.json](https://night-owl-event-discovery.vercel.app/data/events.json)
+
 ---
 
 ## Features
@@ -168,14 +171,13 @@ erDiagram
 
 ### Detailed Documentation Artifacts
 - **ER Diagram**: [docs/ER_DIAGRAM.md](docs/ER_DIAGRAM.md)
-- **Data Contract & Migration Guide**: [docs/DATA_DOCUMENTATION.md](docs/DATA_DOCUMENTATION.md)
+- **Data & Endpoint Documentation**: [docs/DATA_DOCUMENTATION.md](docs/DATA_DOCUMENTATION.md)
 - **Postman Collection**: [docs/night-owl.postman_collection.json](docs/night-owl.postman_collection.json) (`GET {{baseUrl}}/data/events.json`)
 
 ---
 
-## Deploying to Vercel
+## Deployment (Vercel)
 
-1. Push the repository to GitHub (`git push -u origin main`).
-2. Import the repository in **Vercel** (`Add New → Project`).
-3. Keep default Next.js build settings (`npm run build`, output `.next`). No environment variables or external databases are required because all event data is served statically from `public/data/events.json`.
-4. After deployment, update `baseUrl` in [docs/night-owl.postman_collection.json](docs/night-owl.postman_collection.json) to your deployed URL to verify `GET /data/events.json` against production.
+- **Production URL**: [https://night-owl-event-discovery.vercel.app/](https://night-owl-event-discovery.vercel.app/)
+- **Hosting & Build**: Deployed on **Vercel** from `main` using default Next.js build settings (`npm run build`, output `.next`). No environment variables or external databases are required because all event data and artwork load statically from `public/data/events.json` and `public/images/events/`.
+- **Endpoint Verification**: Verified `GET /data/events.json` and `GET /images/events/evt-01.jpg` against production using [docs/night-owl.postman_collection.json](docs/night-owl.postman_collection.json) (`baseUrl` set to `https://night-owl-event-discovery.vercel.app`).
