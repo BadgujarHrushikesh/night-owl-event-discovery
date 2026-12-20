@@ -1,4 +1,1 @@
-export {
-  getEventsService,
-  mapServiceErrorByStatusCode,
-} from "./getEventsService";
+export { getEventsService } from "./getEventsService";

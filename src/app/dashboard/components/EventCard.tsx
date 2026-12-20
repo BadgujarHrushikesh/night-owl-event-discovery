@@ -1,22 +1,9 @@
 "use client";
 
-import { useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import { CATEGORY_LABELS, EVENT_CARD_COPY } from "@/app/dashboard/constants";
-import {
-  CATEGORY_BADGE_CLASSES,
-  formatEventSchedule,
-  getRelativeDayBadge,
-  useIsFinePointer,
-} from "@/app/dashboard/helpers";
-import { cn, formatPriceInr } from "@/common/helpers";
+import { motion } from "framer-motion";
+import { CATEGORY_BADGE_CLASSES, useEventCard } from "@/app/dashboard/helpers";
+import { cn } from "@/common/helpers";
 import type { EventClientModel } from "@/modules/domain/interfaces";
 
 export interface EventCardProps {
@@ -26,8 +13,6 @@ export interface EventCardProps {
   referenceDate: Date;
   className?: string;
 }
-
-const MAX_TILT_DEGREES = 5;
 
 /**
  * Responsive event card with `16:10` image, broken-image fallback,
@@ -40,94 +25,41 @@ export function EventCard({
   referenceDate,
   className,
 }: EventCardProps) {
-  const cardRef = useRef<HTMLElement>(null);
-  const [imgSrc, setImgSrc] = useState<string>(event.image);
-  const [hasImageError, setHasImageError] = useState<boolean>(false);
-  const prefersReducedMotion = useReducedMotion();
-  const isFinePointer = useIsFinePointer();
-  const enableTilt = isFinePointer && !prefersReducedMotion;
-
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const smoothX = useSpring(pointerX, { stiffness: 260, damping: 22 });
-  const smoothY = useSpring(pointerY, { stiffness: 260, damping: 22 });
-  const rotateY = useTransform(
-    smoothX,
-    [-0.5, 0.5],
-    [-MAX_TILT_DEGREES, MAX_TILT_DEGREES]
-  );
-  const rotateX = useTransform(
-    smoothY,
-    [-0.5, 0.5],
-    [MAX_TILT_DEGREES, -MAX_TILT_DEGREES]
-  );
-
-  const schedule = formatEventSchedule(
-    event.daysFromToday,
-    event.startTime,
-    referenceDate
-  );
-  const urgencyBadge = getRelativeDayBadge(event.daysFromToday);
-  const categoryLabel = CATEGORY_LABELS[event.category] ?? event.category;
-  const formattedPrice = formatPriceInr(event.price);
-  const isFree = event.price <= 0;
-
-  const saveButtonLabel = isSaved
-    ? `${EVENT_CARD_COPY.SAVED_ACTION}: ${event.title}`
-    : `${EVENT_CARD_COPY.SAVE_ACTION}: ${event.title}`;
-
-  const handleImageError = (): void => {
-    if (!hasImageError) {
-      setHasImageError(true);
-      setImgSrc(EVENT_CARD_COPY.FALLBACK_IMAGE);
-    }
-  };
-
-  const handlePointerMove = (e: PointerEvent<HTMLElement>): void => {
-    if (!enableTilt || e.pointerType !== "mouse" || !cardRef.current) {
-      return;
-    }
-    const rect = cardRef.current.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) {
-      return;
-    }
-    const normX = (e.clientX - rect.left) / rect.width - 0.5;
-    const normY = (e.clientY - rect.top) / rect.height - 0.5;
-    pointerX.set(normX);
-    pointerY.set(normY);
-  };
-
-  const handlePointerLeave = (): void => {
-    pointerX.set(0);
-    pointerY.set(0);
-  };
+  const {
+    cardRef,
+    imgSrc,
+    imageAlt,
+    prefersReducedMotion,
+    tiltStyle,
+    schedule,
+    urgencyBadge,
+    categoryLabel,
+    formattedPrice,
+    isFree,
+    saveButtonLabel,
+    handleImageError,
+    handlePointerMove,
+    handlePointerLeave,
+  } = useEventCard({ event, isSaved, referenceDate });
 
   return (
     <motion.article
       ref={cardRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      style={
-        enableTilt
-          ? {
-              transformPerspective: 900,
-              rotateX,
-              rotateY,
-            }
-          : undefined
-      }
+      style={tiltStyle}
       whileHover={prefersReducedMotion ? undefined : { y: -4 }}
       transition={{ type: "spring", stiffness: 320, damping: 24 }}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-[var(--shadow-card)] transition-colors duration-200 hover:border-border-strong",
+        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-(--shadow-card) transition-colors duration-200 hover:border-border-strong",
         className
       )}
     >
       {/* 16:10 responsive media frame */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-elevated">
+      <div className="relative aspect-16/10 w-full overflow-hidden bg-surface-elevated">
         <Image
           src={imgSrc}
-          alt={hasImageError ? EVENT_CARD_COPY.IMAGE_UNAVAILABLE_ALT : event.imageAlt}
+          alt={imageAlt}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
           unoptimized={imgSrc.endsWith(".svg")}
@@ -136,7 +68,7 @@ export function EventCard({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12102e]/85 via-transparent to-[#12102e]/40"
+          className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#12102e]/85 via-transparent to-[#12102e]/40"
         />
 
         {/* Top-left category & urgency badges */}
@@ -232,7 +164,7 @@ export function EventCard({
 
         <h3
           title={event.title}
-          className="line-clamp-2 break-words font-display text-base font-bold leading-snug text-foreground sm:text-lg"
+          className="line-clamp-2 wrap-break-word font-display text-base font-bold leading-snug text-foreground sm:text-lg"
         >
           {event.title}
         </h3>

@@ -74,7 +74,8 @@ Open [http://localhost:3000](http://localhost:3000) (or `/dashboard`).
 │   │   │   └── usecases/                    # getEventsInformationUsecase ("use server" client-server fence)
 │   │   └── data/
 │   │       ├── interfaces/IServerEventData.ts # Raw server DTOs & GetEventsServiceResponse
-│   │       ├── services/                    # getEventsService (headers, endpoint, local JSON + error map)
+│   │       ├── mappers/mapServiceErrorByStatusCode.ts # Status-code service error mapper
+│   │       ├── services/                    # getEventsService (headers, endpoint, local JSON)
 │   │       └── repositories/                # EventRepository (maps usecase keys to services)
 │   └── app/
 │       ├── layout.tsx, globals.css & icon.svg # Google fonts, zero-flash theme script, @theme inline tokens, app icon
@@ -82,7 +83,7 @@ Open [http://localhost:3000](http://localhost:3000) (or `/dashboard`).
 │       └── dashboard/
 │           ├── page.tsx & loading.tsx   # Partial Prerender shell + <Suspense> streaming boundary
 │           ├── constants/index.ts       # Dashboard copy & lookup tables (no magic strings)
-│           ├── helpers/                 # Presentation styles, filter state, useSavedEvents, useClientLocalDate, useIsFinePointer
+│           ├── helpers/                 # Presentation styles, filter state, useEventCard, useEventFilters, useSavedEvents, useClientLocalDate, useIsFinePointer
 │           └── components/              # DashboardEventsLoader, DashboardInteractiveView, DashboardShell, HeroSection, FilterBar, EventGrid, EventCard, SavedEventsDrawer, EmptyState, EventGridSkeleton
 ├── docs/                                # ER diagram, static data contract, Postman collection
 └── tests/                               # Unit and integration test suites (Vitest)
@@ -95,7 +96,7 @@ Open [http://localhost:3000](http://localhost:3000) (or `/dashboard`).
 ### 1. Strict Data Layer (`Usecase → EventRepository → getEventsService`)
 - **`FetchService` (`src/common/services/fetchService.ts`)**: Extendable HTTP/JSON utility supporting query serialization, `AbortSignal`-aware timeouts, structured `FetchServiceError` handling, and a configurable `delayMs` (`2200ms` in `src/modules/config/index.ts`) so static JSON reads demonstrate realistic loading skeleton UX.
 - **`readLocalEventsJsonPayload` (`src/modules/config/helpers/jsonReaderHelper.ts`)**: Uses static `path.join(process.cwd(), "public", "data", "events.json")` on the server (so Next.js Turbopack traces only `events.json`, not the entire project) and `fetchService.get("/data/events.json")` in browser contexts.
-- **`getEventsService` (`src/modules/data/services/getEventsService.ts`)**: Configures `endpoint` and `headers`, loads `public/data/events.json`, returns a typed `GetEventsServiceResponse` (`src/modules/data/interfaces/IServerEventData.ts`), and maps failures by HTTP/error code (`SERVICE_STATUS_ERROR_MAP`).
+- **`getEventsService` (`src/modules/data/services/getEventsService.ts`)**: Configures `endpoint` and `headers`, loads `public/data/events.json`, returns a typed `GetEventsServiceResponse` (`src/modules/data/interfaces/IServerEventData.ts`), and delegates failures to `mapServiceErrorByStatusCode` (`src/modules/data/mappers/mapServiceErrorByStatusCode.ts`).
 - **`EventRepository` (`src/modules/data/repositories/eventRepository.ts`)**: Pure mapping object (`{ getEventsInformation: getEventsService }`) linking usecases to server-side services.
 - **`getEventsInformationUsecase` (`src/modules/domain/usecases/getEventsInformationUsecase.ts`)**: `"use server"` client–server fence running `mapGetEventsRequest` → `EventRepository.getEventsInformation` → `mapGetEventsResponse` (validating raw server DTOs and mapping them into client models `src/modules/domain/interfaces/IEventData.ts`, stripping internal backend metadata) and returning `EventsCollectionResult` (`{ events, fetchedAtIso }`).
 
@@ -106,15 +107,15 @@ Open [http://localhost:3000](http://localhost:3000) (or `/dashboard`).
 ### 3. Relative Scheduling, Local Timezone Parity & Filtering
 - **Relative `daysFromToday` (`src/modules/config/validators/eventFilterRules.ts`)**: Events store integer day offsets (`0`–`38`) rather than fixed dates so `Today`, `This weekend`, and `This month` always return rich matches on any review date. `resolveEventLocalDate`, `isThisWeekendLocal`, and `isThisMonthLocal` normalize to local midnight to handle weekend rollovers and month-end/year-end boundaries cleanly.
 - **Zero-Mismatch Client Date (`src/app/dashboard/helpers/useClientLocalDate.ts`)**: Uses `useSyncExternalStore` so SSR and initial hydration match `serverNowIso`, then updates cleanly to the user's browser calendar day without `useEffect` cascading renders.
-- **Strict `AND` Filtering (`FilterBar.tsx`, `DashboardInteractiveView.tsx`)**: Combines header search, category pills (with Framer Motion `layoutId` active pill), native `<select>` date filter, INR max-price slider (automatically disabled when `Free events only` is checked), and chronological sort (`daysFromToday` → `startTime` → `title`). Zero matches display `EmptyState.tsx` with a custom sleepy-owl SVG.
+- **Strict `AND` Filtering (`FilterBar.tsx`, `useEventFilters.ts`, `DashboardInteractiveView.tsx`)**: Combines header search, category pills (with Framer Motion `layoutId` active pill), native `<select>` date filter, INR max-price slider (automatically disabled when `Free events only` is checked), and chronological sort (`daysFromToday` → `startTime` → `title`). Zero matches display `EmptyState.tsx` with a custom sleepy-owl SVG.
 
 ### 4. Resilient Bookmarks & Accessible Modal Drawer
 - **`createSavedEventsStore` & `useSavedEvents` (`savedEventsHelper.ts`, `useSavedEvents.ts`)**: Uses `useSyncExternalStore` with an injectable storage adapter. Handles corrupt/non-array JSON, deduplicates and prunes unknown IDs on hydration, syncs across tabs via `storage` events, and keeps bookmarks working in-memory with a polite `storageWarning` banner if `localStorage` is blocked or throws `QuotaExceededError`.
-- **`SavedEventsDrawer.tsx`**: Full-width on mobile and `420px` above `640px` (`sm:w-[420px]`), using `role="dialog"`, `aria-modal="true"`, `Tab`/`Shift+Tab` focus trapping, `Escape` & backdrop dismissal, body scroll lock, and focus restoration back to the opener button on close.
+- **`SavedEventsDrawer.tsx`**: Full-width on mobile and `420px` above `640px` (`sm:w-105`), using `role="dialog"`, `aria-modal="true"`, `Tab`/`Shift+Tab` focus trapping, `Escape` & backdrop dismissal, body scroll lock, and focus restoration back to the opener button on close.
 
 ### 5. Animations, Fine-Pointer Tilt & Accessibility
 - **Global & Component Motion**: `AppUIProvider` (`src/common/providers/AppUIProvider.tsx`) wraps the tree in `<MotionConfig reducedMotion="user">`, paired with `useReducedMotion()` checks and a CSS `@media (prefers-reduced-motion: reduce)` rule in `globals.css`.
-- **Interactions**: Includes `HeroSection` scroll-triggered SVG parallax (`useScroll` + `useTransform`), staggered `EventGrid` entrance and `AnimatePresence` layout reordering, spring heart pop on `EventCard`, and `±5deg` 3D card tilt guarded by `useIsFinePointer()` (`(pointer: fine)` only—disabled on touch devices).
+- **Interactions**: Includes `HeroSection` scroll-triggered SVG parallax (`useScroll` + `useTransform`), staggered `EventGrid` entrance and `AnimatePresence` layout reordering, spring heart pop on `EventCard`, and `±5deg` 3D card tilt in `useEventCard.ts` guarded by `useIsFinePointer()` (`(pointer: fine)` only—disabled on touch devices).
 - **Accessibility**: Skip link (`#main-content`), semantic landmarks, single `<h1>`, `44×44px` minimum touch targets on save/action buttons, `aria-pressed` states, `aria-live="polite"` result announcements, and broken-image fallback (`fallback-night-owl.svg`).
 - **Turbopack Windows/Node 24 Note**: [next.config.ts](next.config.ts) sets `experimental.turbopackPluginRuntimeStrategy: "forceWorkerThreads"` so `@tailwindcss/turbopack` builds cleanly without Windows loopback `EACCES` socket errors.
 
@@ -177,4 +178,4 @@ erDiagram
 1. Push the repository to GitHub (`git push -u origin main`).
 2. Import the repository in **Vercel** (`Add New → Project`).
 3. Keep default Next.js build settings (`npm run build`, output `.next`). No environment variables or external databases are required because all event data is served statically from `public/data/events.json`.
-4. After deployment, update `baseUrl` in [docs/night-owl.postman_collection.json](docs/night-owl.postman_collection.json) to your `https://<app>.vercel.app` URL to verify `GET /data/events.json` against production.
+4. After deployment, update `baseUrl` in [docs/night-owl.postman_collection.json](docs/night-owl.postman_collection.json) to your deployed URL to verify `GET /data/events.json` against production.

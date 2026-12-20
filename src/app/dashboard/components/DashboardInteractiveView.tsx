@@ -1,21 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { DASHBOARD_FILTER_COPY } from "@/app/dashboard/constants";
 import {
-  DEFAULT_EVENT_FILTERS,
   useClientLocalDate,
+  useEventFilters,
   useSavedEvents,
 } from "@/app/dashboard/helpers";
 import { useAppUI } from "@/common/providers";
-import type {
-  CategoryFilterValue,
-  DateFilterValue,
-  EventClientModel,
-  EventFilterState,
-} from "@/modules/domain/interfaces";
-import { filterAndSortEvents } from "@/modules/config/validators";
+import type { EventClientModel } from "@/modules/domain/interfaces";
 import { EmptyState } from "./EmptyState";
 import { EventGrid } from "./EventGrid";
 import { FilterBar } from "./FilterBar";
@@ -28,7 +22,7 @@ export interface DashboardInteractiveViewProps {
 
 /**
  * Client coordinator for the streamed dashboard feed.
- * Integrates FilterBar, persistent cross-tab `useSavedEvents`, EmptyState, and SavedEventsDrawer.
+ * Integrates `useEventFilters`, persistent cross-tab `useSavedEvents`, FilterBar, EmptyState, and SavedEventsDrawer.
  */
 export function DashboardInteractiveView({
   initialEvents,
@@ -53,42 +47,24 @@ export function DashboardInteractiveView({
     clearSaved,
   } = useSavedEvents(initialEvents);
 
-  const [category, setCategory] = useState<CategoryFilterValue>(
-    DEFAULT_EVENT_FILTERS.category
-  );
-  const [dateRange, setDateRange] = useState<DateFilterValue>(
-    DEFAULT_EVENT_FILTERS.dateRange
-  );
-  const [maxPrice, setMaxPrice] = useState<number>(DEFAULT_EVENT_FILTERS.maxPrice);
-  const [freeOnly, setFreeOnly] = useState<boolean>(DEFAULT_EVENT_FILTERS.freeOnly);
+  const {
+    filters,
+    visibleEvents,
+    setCategory,
+    setDateRange,
+    setMaxPrice,
+    setFreeOnly,
+    handleClearAllFilters,
+  } = useEventFilters({
+    events: initialEvents,
+    referenceDate,
+    searchQuery,
+    onResetSearch: setSearchQuery,
+  });
 
   useEffect(() => {
     setSavedCount(savedCount);
   }, [savedCount, setSavedCount]);
-
-  const handleClearAllFilters = (): void => {
-    setSearchQuery(DEFAULT_EVENT_FILTERS.search);
-    setCategory(DEFAULT_EVENT_FILTERS.category);
-    setDateRange(DEFAULT_EVENT_FILTERS.dateRange);
-    setMaxPrice(DEFAULT_EVENT_FILTERS.maxPrice);
-    setFreeOnly(DEFAULT_EVENT_FILTERS.freeOnly);
-  };
-
-  const filters: EventFilterState = useMemo(
-    () => ({
-      search: searchQuery,
-      category,
-      dateRange,
-      maxPrice,
-      freeOnly,
-    }),
-    [searchQuery, category, dateRange, maxPrice, freeOnly]
-  );
-
-  const visibleEvents = useMemo(
-    () => filterAndSortEvents(initialEvents, filters, referenceDate),
-    [initialEvents, filters, referenceDate]
-  );
 
   const countWord =
     visibleEvents.length === 1

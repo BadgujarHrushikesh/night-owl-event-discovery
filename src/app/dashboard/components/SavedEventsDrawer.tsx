@@ -78,7 +78,7 @@ function SavedDrawerItem({
           <span className="text-[11px] font-semibold uppercase tracking-wider text-lavender">
             {CATEGORY_LABELS[event.category] ?? event.category}
           </span>
-          <h3 className="break-words font-display text-sm font-bold leading-snug text-foreground">
+          <h3 className="wrap-break-word font-display text-sm font-bold leading-snug text-foreground">
             {event.title}
           </h3>
           <p className="mt-0.5 truncate text-xs text-muted">
@@ -216,7 +216,7 @@ export function SavedEventsDrawer({
                 ? { duration: 0 }
                 : { type: "spring", stiffness: 360, damping: 36 }
             }
-            className="relative z-10 flex h-full w-full flex-col border-l border-border-strong bg-surface shadow-2xl sm:w-[420px]"
+            className="relative z-10 flex h-full w-full flex-col border-l border-border-strong bg-surface shadow-2xl sm:w-105"
           >
             <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
               <div>

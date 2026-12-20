@@ -8,7 +8,6 @@ Night Owl Event Discovery uses **no backend server or Next.js API routes**—all
 
 - **Method & Path**: `GET /data/events.json`
 - **Local URL**: `http://localhost:3000/data/events.json`
-- **Production URL**: `https://<your-deployment>.vercel.app/data/events.json`
 - **Content-Type**: `application/json`
 - **Response Shape**: JSON array of `EventServerDto` objects (`16` curated Mumbai events).
 
@@ -69,4 +68,4 @@ DashboardEventsLoader (RSC + Suspense)
 ```
 
 - **Server DTO → Client Mapper (`src/modules/domain/mappers/eventMapper.ts`)**: `mapGetEventsResponse` validates the `GetEventsServiceResponse.payload` via `validateEventsPayload` and maps each `EventServerDto` into `EventClientModel` via `mapEventDtoToClient`, stripping backend-only metadata (`internalCode`, `organizerEmail`, `capacity`, `audit`) before data reaches UI components.
-- **Status-Code Error Mapping (`src/modules/data/services/getEventsService.ts`)**: `mapServiceErrorByStatusCode` normalizes errors using `SERVICE_STATUS_ERROR_MAP` (`400`, `401`, `403`, `404`, `408`, `500`, `502`, `503`).
+- **Status-Code Error Mapping (`src/modules/data/mappers/mapServiceErrorByStatusCode.ts`)**: `mapServiceErrorByStatusCode` normalizes errors using `SERVICE_STATUS_ERROR_MAP` (`400`, `401`, `403`, `404`, `408`, `500`, `502`, `503`).

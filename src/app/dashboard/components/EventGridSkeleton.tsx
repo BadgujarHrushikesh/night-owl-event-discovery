@@ -14,6 +14,11 @@ export function EventGridSkeleton({
   count = SKELETON_COPY.CARD_COUNT,
   className,
 }: EventGridSkeletonProps) {
+  const skeletonKeys = Array.from(
+    { length: count },
+    (_, slot) => `skeleton-card-${slot + 1}`
+  );
+
   return (
     <section
       role="status"
@@ -23,13 +28,13 @@ export function EventGridSkeleton({
     >
       <span className="sr-only">{SKELETON_COPY.STATUS_ANNOUNCEMENT}</span>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {Array.from({ length: count }).map((_, index) => (
+        {skeletonKeys.map((skeletonKey) => (
           <article
-            key={index}
+            key={skeletonKey}
             aria-hidden="true"
             className="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm"
           >
-            <div className="aspect-[16/10] w-full animate-pulse bg-surface-elevated" />
+            <div className="aspect-16/10 w-full animate-pulse bg-surface-elevated" />
             <div className="flex flex-1 flex-col gap-3 p-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="h-5 w-20 animate-pulse rounded-full bg-surface-elevated" />

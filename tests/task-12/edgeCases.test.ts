@@ -5,7 +5,7 @@ import { EVENT_CARD_COPY } from "@/app/dashboard/constants";
 import { formatPriceInr, formatTime12h } from "@/common/helpers";
 import { FetchServiceError } from "@/common/services/fetchService";
 import { DATE_FILTER_KEYS } from "@/modules/config";
-import { mapServiceErrorByStatusCode } from "@/modules/data/services";
+import { mapServiceErrorByStatusCode } from "@/modules/data/mappers";
 import { getEventsInformationUsecase } from "@/modules/domain/usecases";
 import { filterAndSortEvents } from "@/modules/config/validators";
 

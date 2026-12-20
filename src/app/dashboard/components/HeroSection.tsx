@@ -78,7 +78,7 @@ export function HeroSection() {
             className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
           >
             {DASHBOARD_HERO_COPY.TITLE_PREFIX}{" "}
-            <span className="bg-gradient-to-r from-accent via-lavender to-amber bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-accent via-lavender to-amber bg-clip-text text-transparent">
               {DASHBOARD_HERO_COPY.TITLE_ACCENT}
             </span>
           </h1>

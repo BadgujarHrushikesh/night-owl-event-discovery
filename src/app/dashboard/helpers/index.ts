@@ -17,5 +17,7 @@ export {
   type SavedEventsStore,
 } from "./savedEventsHelper";
 export { useClientLocalDate } from "./useClientLocalDate";
+export { useEventCard } from "./useEventCard";
+export { useEventFilters } from "./useEventFilters";
 export { useIsFinePointer } from "./useIsFinePointer";
 export { useSavedEvents } from "./useSavedEvents";
